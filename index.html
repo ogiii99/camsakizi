@@ -185,23 +185,8 @@ try { db = JSON.parse(localStorage.getItem("camsakizi") || "null"); } catch (e) 
 db = db && db.trees ? db : {trees:{}, owned:{}, left:{}};
 for (const k in db.left) if (typeof db.left[k] === "number") db.left[k] = {at:db.left[k]};
 if (REMOTE) db.trees = {};
-const DEMO_CARDS = [
-  ["kart","vapur","Bu yıl seninle Kadıköy vapurunda simit paylaşmak en güzel anılarımdan biriydi. Yeni yılda daha çok vapur!","Elif"],
-  ["nazar",null,"Sağlık, huzur ve bol kahkaha dolu bir yıl olsun. Nazar değmesin!","Annen"],
-  ["bilet",null,"sonunda o İtalya tatilini yapacaksın, ben de bavulundayım.","Can"],
-  ["kart","kedi","Kampüsteki kedilere mama taşıyan en tatlı insana mutlu yıllar.","Deniz"],
-  ["kart","galata","Galata'da kar yağarken çektiğimiz fotoğraf hâlâ telefonumun ekranında. İyi ki varsın.","Selin"],
-  ["bilet",null,"finallerin hepsini ilk seferde geçeceksin. Yazdım, kenara koy.","Mert"],
-  ["kart","kestane","Kestane kebap sözümüz duruyor. Ocakta ilk iş Taksim!","Burak"],
-  ["nazar",null,"Dileğim: hep böyle güleç kal.","Ayşe Teyze"],
-  ["kart","kar","Yeni yıl sana bembeyaz bir sayfa getirsin.","Ece"],
-  ["bilet",null,"ehliyetini alacaksın ve ilk yolculuğa beni götüreceksin.","Kerem"],
-  ["kart","vapur","Bir çay, bir martı, bir sen. 2027 güzel geçecek.","İrem"]
-];
 const target = () => { const n = new Date(); return new Date(n.getMonth() < 6 ? n.getFullYear()-1 : n.getFullYear(), 11, 26).getTime(); };
-db.trees.ORNEK = {code:"ORNEK", name:"Zeynep", demo:true, access:"0000-0000", openAt:target(), cfg:{glaze:"#1F3B2F",topper:"yildiz",lights:"sicak",baubles:"cam"},
-  cards: DEMO_CARDS.map(([t,d,m,s],i) => Object.assign({id:"demo"+i, t, m, s, at:Date.now(), no:String(1207+i*311).slice(-4)}, d ? {d} : {}))};
-const save = () => { try { const c = {owned:db.owned, left:db.left, trees:{}}; if (!REMOTE) for (const k in db.trees) if (k !== "ORNEK") c.trees[k] = db.trees[k]; localStorage.setItem("camsakizi", JSON.stringify(c)); } catch (e) {} };
+const save = () => { try { const c = {owned:db.owned, left:db.left, trees:{}}; if (!REMOTE) for (const k in db.trees) c.trees[k] = db.trees[k]; localStorage.setItem("camsakizi", JSON.stringify(c)); } catch (e) {} };
 
 let S = {view:"home", code:null, role:"owner", forceOpen:false};
 let newId = null, draft = null, busy = false;
@@ -235,7 +220,7 @@ const API = {
   },
   async get(code, access){
     const L0 = db.trees[code];
-    if (code === "ORNEK" || !REMOTE) {
+    if (!REMOTE) {
       if (!L0) return null;
       if (access && access !== L0.access) throw new Error("erisim");
       return Object.assign(L0, {owner:L0.demo || access === L0.access});
@@ -244,15 +229,15 @@ const API = {
     return r ? norm(r) : null;
   },
   async add(code, c){
-    if (REMOTE && code !== "ORNEK") { const r = await rpc("add_card", {p_code:code, p_kind:c.t, p_design:c.d || null, p_message:c.m, p_signature:c.s}); return {id:r.id, token:r.token, at:Date.parse(r.at)}; }
+    if (REMOTE) { const r = await rpc("add_card", {p_code:code, p_kind:c.t, p_design:c.d || null, p_message:c.m, p_signature:c.s}); return {id:r.id, token:r.token, at:Date.parse(r.at)}; }
     if (db.trees[code].cards.length >= 300) throw new Error("dolu");
     return {id:"c" + Date.now().toString(36) + pick("abcdefghjk", 3), token:"", at:Date.now(), no:pick("0123456789", 4)};
   },
   async del(code, id){
-    if (REMOTE && code !== "ORNEK") { const ok = await rpc("delete_card", {p_id:id, p_token:db.left[id] && db.left[id].t}); if (!ok) throw new Error("silinemedi"); }
+    if (REMOTE) { const ok = await rpc("delete_card", {p_id:id, p_token:db.left[id] && db.left[id].t}); if (!ok) throw new Error("silinemedi"); }
   },
   async update(code, access, name, cfg){
-    if (REMOTE && code !== "ORNEK") return rpc("update_tree", {p_code:code, p_access:access, p_name:name, p_cfg:cfg});
+    if (REMOTE) return rpc("update_tree", {p_code:code, p_access:access, p_name:name, p_cfg:cfg});
   }
 };
 
@@ -578,9 +563,8 @@ function render(){
   if (S.view === "tree" && T) return renderTree(T);
   S.view = "home";
   app.innerHTML = `<div class="hero"><h1>Ağacını arkadaşların süslesin.</h1><p>Arkadaşların kart asar, 26 Aralık'ta açarsın.</p></div>
-  <div class="stage" id="stage"><p class="hint">${draft ? "Sürükle, döndür" : "Örnek ağaç · sürükle"}</p></div>
+  <div class="stage" id="stage"><p class="hint">Sürükle, döndür</p></div>
   <div class="cta"><button class="btn" data-act="create">Ağacımı oluştur</button>
-  <button class="link" data-act="demo">Önce <b>örnek bir ağaca göz at</b></button>
   <button class="ghost" data-act="open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-4 4 3 3"/></svg>Ağacın var mı? <b>Kodunla aç</b></button>
   ${REMOTE ? "" : `<p class="note" style="margin:4px 0 0">Prototip · veriler yalnızca bu cihazda saklanır</p>`}</div>`;
   Tree.mount($("#stage"), draft || DEF, draft ? [] : SAMPLE);
@@ -590,13 +574,13 @@ function renderTree(T){
   const mine = T.cards.filter(c => db.left[c.id] && Date.now() - db.left[c.id].at < 864e5);
   app.innerHTML = `<div class="hero"><h1>${esc(gen(T.name))} ağacı</h1>
   <p>${own ? (open ? "Mühürler açıldı. Okumak için karta dokun." : "Kimin astığını görürsün, mesajlar 26 Aralık'ta açılır.") : open ? "Mühürler açıldı, artık kart asılamıyor." : "Kartını as, 26 Aralık'ta yalnızca sahibi okur."}</p>
-  <div class="meta">${T.demo ? `<span class="pill">Örnek ağaç</span>` : ""}<span class="pill">${n} çam sakızı asılı</span>${open ? `<span class="pill red">Mühürler açık</span>` : `<span class="pill" id="cd">26 Aralık'a ${left(T)}</span>`}</div>${n === 0 ? `<p class="empty">${own ? "Henüz kart yok. Linkini paylaş, dallar dolsun." : "Henüz kart yok. İlk kartı sen as!"}</p>` : ""}</div>
+  <div class="meta"><span class="pill">${n} çam sakızı asılı</span>${open ? `<span class="pill red">Mühürler açık</span>` : `<span class="pill" id="cd">26 Aralık'a ${left(T)}</span>`}</div>${n === 0 ? `<p class="empty">${own ? "Henüz kart yok. Linkini paylaş, dallar dolsun." : "Henüz kart yok. İlk kartı sen as!"}</p>` : ""}</div>
   <div class="stage" id="stage"><p class="hint">Sürükle, döndür</p>${n > Tree.MAX ? `<span class="pill more">+${n - Tree.MAX} kart daha</span>` : ""}</div>
   <div class="cta">${own
     ? `<button class="btn" data-act="share">Ağacımı paylaş</button><div class="row"><button class="ghost" data-act="codes">Kodlarım</button><button class="ghost" data-act="edit">Ağacı düzenle</button></div>`
     : `${open ? "" : `<button class="btn" data-act="leave">Bir çam sakızı bırak</button>`}${mine.slice(-1).map(c => `<button class="link" data-act="del" data-id="${esc(c.id)}"><b>Kartımı sil</b> · ${Math.ceil((864e5 - (Date.now() - db.left[c.id].at))/36e5)} saat kaldı</button>`).join("")}<button class="link" data-act="home">Sen de <b>ağacını oluştur</b></button>`}
   </div>
-  ${testMode(T) ? `<div class="demo"><span>${T.demo ? "Örnek ağaç:" : "Prototip:"}</span><button data-act="role">${own ? "Ziyaretçi gözüyle bak" : "Sahip gözüyle bak"}</button><button data-act="jump">${S.forceOpen ? "Bugüne dön" : "26 Aralık'a atla"}</button></div>` : ""}`;
+  ${testMode(T) ? `<div class="demo"><span>Prototip:</span><button data-act="role">${own ? "Ziyaretçi gözüyle bak" : "Sahip gözüyle bak"}</button><button data-act="jump">${S.forceOpen ? "Bugüne dön" : "26 Aralık'a atla"}</button></div>` : ""}`;
   Tree.mount($("#stage"), T.cfg, T.cards, newId, own ? [] : T.cards.filter(c => db.left[c.id]).map(c => c.id));
 }
 
@@ -661,7 +645,7 @@ async function openTree(code, access, quiet){
   db.trees[code] = T;
   if (access) { db.owned[code] = access; save(); }
   S = {view:"tree", code, role:T.owner ? "owner" : "visitor", forceOpen:false};
-  if (REMOTE && code !== "ORNEK") { try { history.replaceState(null, "", "/" + code); } catch (e) {} }
+  if (REMOTE) { try { history.replaceState(null, "", "/" + code); } catch (e) {} }
   render(); scrollTo(0, 0);
   return true;
 }
@@ -677,7 +661,7 @@ function shareSheet(){
   const msg = `Ağacıma bir çam sakızı as, 26 Aralık'ta açacağım: ${url}`;
   openSheet("Ağacını paylaş", "Linki açan herkes ağacına kart asabilir.",
    `<div class="in" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="overflow-wrap:anywhere">${esc(url)}</span></div>
-    ${REMOTE && !T.demo ? `<div style="height:14px"></div>` : `<p class="note" style="text-align:left;margin:6px 2px 14px">${T.demo ? "Bu örnek ağacın linki paylaşılamaz." : "Prototipte örnek bir adres gösteriliyor."}</p>`}
+    ${REMOTE && !T.demo ? `<div style="height:14px"></div>` : `<p class="note" style="text-align:left;margin:6px 2px 14px">Prototipte örnek bir adres gösteriliyor.</p>`}
     <div class="types"><button class="type" data-act="copy" data-t="${esc(url)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span><b>Linki kopyala</b><small>Instagram bio'na ya da hikâyene ekle</small></span></button>
     <a class="type" style="text-decoration:none;color:inherit" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/></svg><span><b>WhatsApp'ta gönder</b><small>Hazır mesajla birlikte</small></span></a></div>`, "");
 }
@@ -689,7 +673,7 @@ function openSheetCode(){
 }
 async function doOpen(){
   const c = $("#oc").value.trim().toUpperCase(), a = $("#oa").value.trim();
-  if (c.length !== 6 && c !== "ORNEK") { toast("Ağaç kodu 6 karakter."); return; }
+  if (c.length !== 6) { toast("Ağaç kodu 6 karakter."); return; }
   if (busy) return; busy = true;
   if (await openTree(c, a)) closeSheet();
   busy = false;
@@ -764,7 +748,7 @@ function readSheet(c){
 }
 async function tapCard(id){
   const T = db.trees[S.code]; let c = T && T.cards.find(x => x.id === id);
-  if (!c) { if (S.view === "home") toast("Bu bir örnek. Kendi ağacını oluştur!"); return; }
+  if (!c) { if (S.view === "home") toast("Kendi ağacını oluştur, arkadaşların kart assın!"); return; }
   if (S.role !== "owner") { toast(db.left[id] ? "Senin hediyen · 26 Aralık'ta açılacak." : "Mühürlü. Yalnızca ağacın sahibi okuyabilir."); return; }
   if (!isOpen(T)) { toast(`${c.s || "Biri"} astı · 26 Aralık'ta açılacak`); return; }
   if (!c.m && REMOTE && !T.demo) { if (!(await openTree(T.code))) return; c = db.trees[T.code].cards.find(x => x.id === id); if (!c || !c.m) { toast("Mesaj yüklenemedi, tekrar dene."); return; } }
@@ -803,7 +787,6 @@ document.addEventListener("click", e => {
   const a = e.target.closest("[data-act]"); if (!a) return;
   const act = a.dataset.act;
   if (act === "home") { closeSheet(); S = {view:"home", code:null, role:"owner", forceOpen:false}; if (REMOTE) { try { history.replaceState(null, "", "/"); } catch (e) {} } render(); scrollTo(0, 0); }
-  else if (act === "demo") { S = {view:"tree", code:"ORNEK", role:"owner", forceOpen:false}; render(); scrollTo(0, 0); toast("Örnek ağaç: Zeynep'in 11 kartı var."); }
   else if (act === "close") closeSheet();
   else if (act === "help") helpSheet();
   else if (act === "create") createSheet(false);
