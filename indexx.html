@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Çam Sakızı</title>
+<meta name="claude:search" content="Çam Sakızı, arkadaşlarının dallarına mesajlı kartpostal, nazar boncuğu ya da 2027 kehanet bileti astığı sanal bir yılbaşı ağacı. Ağacını renk, tepe süsü, ışık ve süslerle oluşturup linkini paylaşırsın; mühürlü kartlar 26 Aralık gece yarısı açılır. Sade yeşil-gri tonlarda, serif başlıklı, mobil öncelikli bir yılbaşı mesaj ağacı uygulaması.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:light-dark(#F8F6F0,#121714);--bg2:light-dark(#F1EEE6,#0B0F0D);--sheet:light-dark(#ECEDE8,#1A211D);--field:light-dark(#F6F7F2,#232B26);--ink:light-dark(#1E2421,#E6E8E3);--mute:light-dark(#5B625E,#A3AAA5);--pine:light-dark(#1F3B2F,#CFE0D5);--onpine:light-dark(#F6F7F2,#14201A);--line:light-dark(#D1D3CD,#2E3732);--chip:light-dark(#DFE0DB,#262E29);--red:#9F3029;--gold:#E3C27A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(var(--bg),var(--bg2)) fixed;color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.serif{font-family:"Cormorant Garamond","Instrument Serif",Georgia,serif;font-weight:300;letter-spacing:-.01em}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;padding:20px clamp(20px,4vw,64px)}
+.logo{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;font-size:30px;text-decoration:none;color:var(--ink);background:none;border:0;padding:0}
+.ico{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;border-radius:50%}
+.ico:hover{background:var(--chip)}
+</style>
+<header class="top">
+  <button class="logo" data-act="home" aria-label="Çam Sakızı, ana sayfa">Çam Sakızı</button>
+  <button class="ico" data-act="help" aria-label="Nasıl çalışır">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6"/><circle cx="12" cy="16.9" r=".6" fill="currentColor"/></svg>
+  </button>
+</header>
+
+<style>
+main{max-width:1280px;margin:0 auto;padding:0 20px 28px;display:flex;flex-direction:column;min-height:calc(100dvh - 84px)}
+.hero{text-align:center}
+.hero h1{font-size:clamp(40px,5.6vw,80px);line-height:1;margin:0 0 8px;font-weight:300;letter-spacing:-.02em}
+.hero p{margin:0 auto;max-width:46ch;color:var(--mute);font-family:Manrope,system-ui,sans-serif;font-weight:300;letter-spacing:.01em;font-size:clamp(12.5px,3.5vw,18px);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.stage{flex:1;position:relative;min-height:64dvh;margin:0 -20px}
+@media(min-width:900px){.stage{min-height:72dvh}}
+body{position:relative}
+.top,main{position:relative;z-index:1}
+#tree3d{position:absolute;left:0;top:0;z-index:0;pointer-events:none;display:block}
+.stage{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
+.stage:active{cursor:grabbing}
+.hint{position:absolute;right:max(20px,4vw);top:6px;margin:0;font-size:12.5px;color:var(--mute);background:var(--field);padding:5px 12px;border-radius:999px;pointer-events:none;transition:opacity .5s;white-space:nowrap}
+.hint.hide{opacity:0}
+.hero .empty{margin-top:6px;font-size:13.5px;font-weight:600;color:var(--red)}
+.more{position:absolute;left:max(20px,4vw);top:4px;margin:0}
+.note{font-size:13px;color:var(--mute);text-align:center}
+.cta{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;z-index:2;margin-top:clamp(-96px,-7vh,-36px)}
+body.drafting .cta{margin-top:0}
+.btn{border:0;border-radius:999px;background:var(--pine);color:var(--onpine);font-weight:600;font-size:17px;padding:16px 36px;min-height:52px;box-shadow:0 10px 24px -10px rgb(20 40 30/.55);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.wide{width:100%}
+.ghost{border:1px solid var(--line);background:var(--field);border-radius:999px;padding:10px 18px;min-height:44px;font-size:14.5px;color:var(--mute);display:inline-flex;align-items:center;gap:8px}
+.ghost b{color:var(--ink);font-weight:700}
+.link{background:none;border:0;padding:6px;color:var(--mute);font-size:14px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.link b{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.meta{display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.pill{background:var(--chip);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600}
+.pill.red{background:var(--red);color:#F6F7F2}
+.demo{margin-top:18px;border-top:1px dashed var(--line);padding-top:12px;display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center;font-size:13px;color:var(--mute)}
+.demo button{border:1px solid var(--line);background:none;border-radius:999px;padding:8px 12px;min-height:36px;font-size:13px}
+body.drafting .hero,body.drafting .cta,body.drafting .demo,body.drafting main>.note{display:none}
+body.drafting .stage{flex:none;height:38dvh;min-height:0}
+</style>
+<main id="app"></main>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgb(10 16 13/.38);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;width:min(100%,620px);translate:-50% 105%;transition:translate .32s cubic-bezier(.2,.8,.2,1);background:var(--sheet);border-radius:28px 28px 0 0;z-index:21;max-height:88dvh;display:flex;flex-direction:column;box-shadow:0 -10px 40px -12px rgb(0 0 0/.25)}
+.sheet.on{translate:-50% 0}
+.sheet.low{max-height:60dvh}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:10px auto 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 22px 4px}
+.sh h2{font-size:36px;line-height:1.05;margin:0}
+.sh p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.sb{overflow-y:auto;padding:8px 22px 18px;flex:1}
+.sf{padding:12px 22px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);text-align:center}
+.sf .note{margin-top:8px}
+label.l,.l{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:16px 0 8px}
+.l span{color:var(--ink);margin-left:6px}
+.in{width:100%;border:1px solid var(--line);background:var(--field);border-radius:14px;padding:14px 16px;font-size:16px}
+.in:focus{border-color:var(--pine);outline:none}
+textarea.in{min-height:120px;resize:vertical}
+.count{font-size:12.5px;color:var(--mute);text-align:right;margin-top:4px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{width:44px;height:44px;border-radius:50%;border:1px solid rgb(0 0 0/.08);padding:0}
+.sw button[aria-checked=true]{box-shadow:0 0 0 2px var(--sheet),0 0 0 4px var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px}
+.opt{border:0;background:var(--chip);border-radius:14px;padding:10px 6px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px}
+.opt[aria-checked=true]{background:var(--pine);color:var(--onpine)}
+.types{display:grid;gap:8px}
+.type{border:1px solid var(--line);background:var(--field);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;text-align:left;min-height:64px}
+.type[aria-checked=true]{border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}
+.type b{display:block;font-size:15.5px}
+.type small{color:var(--mute);font-size:13px}
+.designs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px}
+.design{flex:none;scroll-snap-align:start;width:96px;border:0;background:none;padding:0;text-align:center;font-size:12.5px}
+.design svg{width:96px;height:120px;border-radius:10px;display:block;margin-bottom:4px;border:3px solid transparent}
+.design[aria-checked=true] svg{border-color:var(--ink)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;padding:15px 0;font-weight:600;display:flex;justify-content:space-between;gap:12px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border-right:1.6px solid;border-bottom:1.6px solid;rotate:45deg;margin-top:5px;flex:none;transition:rotate .2s}
+details[open] summary::after{rotate:225deg;margin-top:9px}
+details p,details ol{margin:0 0 14px;color:var(--mute);font-size:15px}
+details ol{padding-left:20px}
+.code{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.code div{background:var(--field);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.code small{display:block;color:var(--mute);font-size:12.5px}
+.code b{font-size:clamp(18px,5.5vw,24px);white-space:nowrap;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.warn{background:light-dark(#F3E3DF,#3A2220);border-radius:14px;padding:12px 14px;font-size:14px}
+.post{border-radius:18px;overflow:hidden;background:var(--field);border:1px solid var(--line)}
+.post .art{display:grid;place-items:center;padding:24px}
+.post .art svg{width:120px;height:120px}
+.post .txt{padding:20px 20px 22px;font-family:"Instrument Serif",serif;font-size:24px;line-height:1.25;white-space:pre-wrap;overflow-wrap:anywhere}
+.post .sig{display:block;font-family:Manrope,sans-serif;font-size:14px;color:var(--mute);margin-top:12px}
+.ticket{background:#EADFB8;color:#3A2A14;border-radius:14px;padding:18px 20px;position:relative;border:2px dashed #B49A69}
+.ticket .no{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;letter-spacing:.04em}
+.ticket .txt{font-family:"Instrument Serif",serif;font-size:25px;line-height:1.2;margin:12px 0 6px;overflow-wrap:anywhere}
+.reveal{animation:rev .7s ease-out}
+@keyframes rev{0%{opacity:0;transform:scale(.92) rotate(-2deg)}100%{opacity:1;transform:none}}
+.toast{position:fixed;left:50%;top:18px;translate:-50% -140%;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:14.5px;z-index:40;transition:translate .3s;max-width:calc(100% - 32px);text-align:center}
+.toast.on{translate:-50% 0}
+.fly{position:fixed;left:50%;top:50%;z-index:30;pointer-events:none;width:180px;transform:translate(-50%,-50%);opacity:0}
+.fly.bilet{width:250px}.fly.nazar{width:150px}
+.fc{position:relative;filter:drop-shadow(0 18px 28px rgb(0 0 0/.3))}
+.fc svg{display:block;width:100%;height:auto}
+.seal{position:absolute;left:50%;top:80.5%;width:25%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 32%,#D2655B,#9F3029 58%,#77211C);box-shadow:0 2px 5px rgb(0 0 0/.35);opacity:0}
+.seal::after{content:"";position:absolute;inset:22%;border-radius:50%;border:1.5px solid #D97A70;opacity:.8}
+.fly.bilet .seal{left:13.9%;top:50%;width:13%}
+.glint{position:absolute;left:50%;top:50%;width:120%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgb(255 246 216/.9),rgb(255 246 216/0) 60%);opacity:0;mix-blend-mode:screen}
+.fl{position:absolute;left:50%;top:100%;translate:-50% 14px;margin:0;white-space:nowrap;font-size:14px;font-weight:600;background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:999px;opacity:0}
+</style>
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"></section>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const P = "#F6F7F2";
+const GLAZES = [["Çam","#1F3B2F"],["Adaçayı","#5E7966"],["Mürekkep","#22304A"],["Mühür kırmızısı","#6D2620"],["Fildişi","#D8D1BF"],["Mürdüm","#493050"],["Gül","#C18A8F"],["Petrol","#3D7A7F"],["Lavanta","#9890B9"],["Zümrüt","#24664A"],["Kar","#E4E8E7"],["Şampanya","#B49A69"],["Buz","#9ABAC9"],["Kömür","#262521"],["Gümüş","#A4A9AD"]];
+const TOPPERS = [["yildiz","Yıldız"],["elmas","Elmas"],["kalp","Kalp"],["hilal","Hilal"],["cicek","Çiçek"]];
+const LIGHTS = [["sicak","Sıcak"],["renkli","Renkli"],["yok","Işıksız"]];
+const BAUBLES = [["cam","Cam"],["vintage","Vintage"],["seramik","Seramik"],["yok","Süssüz"]];
+const TYPES = [["kart","Kartpostal","Dala iple asılır, kırmızı mumla mühürlenir"],["nazar","Nazar boncuğu","İçine bir dilek yaz, ağacı nazardan korusun"],["bilet","Kehanet bileti","“2027'de…” diye başlayan bir tahmin yaz"]];
+const ICONS = {
+  galata: b => `<path d="M8 52h44" stroke="${P}" stroke-width="2"/><rect x="24" y="24" width="12" height="28" fill="${P}"/><path d="M21 25 30 8l9 17z" fill="${P}"/><rect x="22" y="23" width="16" height="3" fill="${P}"/><rect x="28" y="30" width="4" height="6" rx="2" fill="${b}"/><rect x="28" y="40" width="4" height="6" rx="2" fill="${b}"/><g fill="${P}"><circle cx="12" cy="14" r="1.4"/><circle cx="48" cy="10" r="1.4"/><circle cx="46" cy="30" r="1.2"/><circle cx="14" cy="34" r="1.2"/><circle cx="52" cy="44" r="1"/></g>`,
+  vapur: b => `<path d="M6 48q6-4 12 0t12 0 12 0 12 0" stroke="${P}" fill="none" stroke-width="2"/><path d="M10 36h40l-6 8H16z" fill="${P}"/><rect x="18" y="28" width="24" height="8" fill="${P}"/><rect x="27" y="19" width="6" height="9" fill="${P}"/><circle cx="23" cy="32" r="1.6" fill="${b}"/><circle cx="30" cy="32" r="1.6" fill="${b}"/><circle cx="37" cy="32" r="1.6" fill="${b}"/><path d="M40 12q3-3 6 0q3-3 6 0" stroke="${P}" fill="none" stroke-width="1.8"/>`,
+  kedi: b => `<path d="M17 24 16 10l10 8zM43 24l1-14-10 8z" fill="${P}"/><circle cx="30" cy="33" r="15" fill="${P}"/><ellipse cx="24" cy="31" rx="2" ry="3" fill="${b}"/><ellipse cx="36" cy="31" rx="2" ry="3" fill="${b}"/><path d="M28 37h4l-2 2z" fill="${b}"/><path d="M17 37h6M17 41h6M37 37h6M37 41h6" stroke="${b}" stroke-width="1.2"/>`,
+  kestane: b => `<path d="M30 20c12 2 17 15 11 25-5 7-17 7-22 0-6-10-1-23 11-25z" fill="${P}"/><path d="M20 42c6 4 14 4 20 0" stroke="${b}" stroke-width="2" fill="none"/><path d="M24 15q-3-4 0-8M30 15q-3-4 0-8M36 15q-3-4 0-8" stroke="${P}" stroke-width="1.8" fill="none"/>`,
+  kar: b => `<g stroke="${P}" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M30 10v40M13 20l34 20M13 40l34-20"/><path d="M26 14l4 4 4-4M26 46l4-4 4 4"/></g>`
+};
+const DESIGNS = [["galata","Karlı Galata","#22304A"],["vapur","Vapur ve martı","#3D7A7F"],["kedi","Sokak kedisi","#C18A8F"],["kestane","Kestane kebap","#6D2620"],["kar","Kar tanesi","#5E7966"]];
+const design = k => DESIGNS.find(d => d[0] === k) || DESIGNS[0];
+const SAMPLE = [{t:"kart",d:"galata"},{t:"nazar"},{t:"kart",d:"kedi"},{t:"bilet"},{t:"kart",d:"vapur"},{t:"kart",d:"kestane"},{t:"nazar"},{t:"kart",d:"kar"},{t:"bilet"}];
+const SLOTS = [[200,146],[170,208],[232,216],[138,286],[200,296],[262,280],[112,366],[170,376],[232,368],[290,358],[84,416],[150,420],[255,420],[318,410]];
+const BPOS = [[183,118],[222,166],[152,240],[256,248],[118,326],[234,322],[302,322],[76,392],[202,402],[356,396]];
+const TIERS = [[60,170,70],[120,250,110],[185,340,150],[255,430,185]];
+const DEF = {glaze:"#1F3B2F",topper:"elmas",lights:"sicak",baubles:"cam"};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pick = (a, n) => Array.from({length:n}, () => a[Math.floor(Math.random()*a.length)]).join("");
+const gen = n => { n = n.trim(); const V = "aeıioöuü"; const lo = n.toLocaleLowerCase("tr"); const v = [...lo].reverse().find(c => V.includes(c)) || "e"; const s = {a:"ın",ı:"ın",e:"in",i:"in",o:"un",u:"un",ö:"ün",ü:"ün"}[v]; return n + "'" + (V.includes(lo.slice(-1)) ? "n" : "") + s; };
+
+/* ---------- ayarlar: Supabase bilgileri buraya ---------- */
+const SUPABASE_URL = "https://xaijmkhorrykkkubwvzw.supabase.co";
+const SUPABASE_KEY = "sb_publishable_MxDAgrwoY2gj9WRxYg56Mg_PyrtswNT";
+const REMOTE = !!(SUPABASE_URL && SUPABASE_KEY);
+
+let db = null;
+try { db = JSON.parse(localStorage.getItem("camsakizi") || "null"); } catch (e) {}
+db = db && db.trees ? db : {trees:{}, owned:{}, left:{}};
+for (const k in db.left) if (typeof db.left[k] === "number") db.left[k] = {at:db.left[k]};
+if (REMOTE) db.trees = {};
+const DEMO_CARDS = [
+  ["kart","vapur","Bu yıl seninle Kadıköy vapurunda simit paylaşmak en güzel anılarımdan biriydi. Yeni yılda daha çok vapur!","Elif"],
+  ["nazar",null,"Sağlık, huzur ve bol kahkaha dolu bir yıl olsun. Nazar değmesin!","Annen"],
+  ["bilet",null,"sonunda o İtalya tatilini yapacaksın, ben de bavulundayım.","Can"],
+  ["kart","kedi","Kampüsteki kedilere mama taşıyan en tatlı insana mutlu yıllar.","Deniz"],
+  ["kart","galata","Galata'da kar yağarken çektiğimiz fotoğraf hâlâ telefonumun ekranında. İyi ki varsın.","Selin"],
+  ["bilet",null,"finallerin hepsini ilk seferde geçeceksin. Yazdım, kenara koy.","Mert"],
+  ["kart","kestane","Kestane kebap sözümüz duruyor. Ocakta ilk iş Taksim!","Burak"],
+  ["nazar",null,"Dileğim: hep böyle güleç kal.","Ayşe Teyze"],
+  ["kart","kar","Yeni yıl sana bembeyaz bir sayfa getirsin.","Ece"],
+  ["bilet",null,"ehliyetini alacaksın ve ilk yolculuğa beni götüreceksin.","Kerem"],
+  ["kart","vapur","Bir çay, bir martı, bir sen. 2027 güzel geçecek.","İrem"]
+];
+const target = () => { const n = new Date(); return new Date(n.getMonth() < 6 ? n.getFullYear()-1 : n.getFullYear(), 11, 26).getTime(); };
+db.trees.ORNEK = {code:"ORNEK", name:"Zeynep", demo:true, access:"0000-0000", openAt:target(), cfg:{glaze:"#1F3B2F",topper:"yildiz",lights:"sicak",baubles:"cam"},
+  cards: DEMO_CARDS.map(([t,d,m,s],i) => Object.assign({id:"demo"+i, t, m, s, at:Date.now(), no:String(1207+i*311).slice(-4)}, d ? {d} : {}))};
+const save = () => { try { const c = {owned:db.owned, left:db.left, trees:{}}; if (!REMOTE) for (const k in db.trees) if (k !== "ORNEK") c.trees[k] = db.trees[k]; localStorage.setItem("camsakizi", JSON.stringify(c)); } catch (e) {} };
+
+let S = {view:"home", code:null, role:"owner", forceOpen:false};
+let newId = null, draft = null, busy = false;
+
+const openAt = T => (T && T.openAt) || target();
+const isOpen = T => (T && T.demo) || !REMOTE ? S.forceOpen || Date.now() >= openAt(T) : !!(T && (T.open || Date.now() >= openAt(T)));
+const left = T => { let m = Math.max(0, openAt(T) - Date.now()) / 60000; const d = Math.floor(m/1440), h = Math.floor(m%1440/60), mi = Math.floor(m%60); return d ? `${d} gün ${h} saat` : `${h} saat ${mi} dk`; };
+const testMode = T => !REMOTE || (T && T.demo);
+const shareBase = () => REMOTE ? location.origin + "/" : "https://camsakizi.vercel.app/";
+
+/* ---------- veri katmanı: Supabase ya da (prototipte) bu cihaz ---------- */
+const ERR = {isim:"Adını yaz (en çok 24 harf).", erisim:"Erişim kodu tutmuyor.", yok:"Bu kodla bir ağaç bulamadık.", kapandi:"Bu ağacın mühürleri açıldı, artık kart asılamıyor.", dolu:"Bu ağaç doldu.", yavas:"Çok hızlı gidiyorsun, bir dakika sonra tekrar dene.", uygunsuz:"Mesajında uygunsuz bir ifade var, lütfen düzelt.", tur:"Bir tür seç."};
+const fail = e => toast(ERR[e && e.message] || "Bağlantı sorunu oldu, tekrar dene.");
+async function rpc(fn, args){
+  const hd = {"Content-Type":"application/json", apikey:SUPABASE_KEY};
+  if (SUPABASE_KEY.startsWith("eyJ")) hd.Authorization = "Bearer " + SUPABASE_KEY;
+  const r = await fetch(SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/rpc/" + fn, {method:"POST", headers:hd, body:JSON.stringify(args)});
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error(j && j.message || "ag");
+  return j;
+}
+const norm = r => ({code:r.code, name:r.name, cfg:r.cfg || {}, openAt:Date.parse(r.open_at), open:r.open, owner:r.owner,
+  cards:(r.cards || []).map(c => Object.assign({id:c.id, t:c.t, at:Date.parse(c.at)}, c.d ? {d:c.d} : {}, c.s ? {s:c.s} : {}, c.m ? {m:c.m} : {}, c.no ? {no:c.no} : {}))});
+const API = {
+  async create(name, cfg){
+    if (REMOTE) return rpc("create_tree", {p_name:name, p_cfg:cfg, p_tz:Intl.DateTimeFormat().resolvedOptions().timeZone});
+    let code; do code = pick("ABCDEFGHJKLMNPRSTUVYZ23456789", 6); while (db.trees[code]);
+    const access = pick("0123456789", 4) + "-" + pick("0123456789", 4);
+    db.trees[code] = {code, name, cfg, cards:[], access, openAt:target()}; save();
+    return {code, access};
+  },
+  async get(code, access){
+    const L0 = db.trees[code];
+    if (code === "ORNEK" || !REMOTE) {
+      if (!L0) return null;
+      if (access && access !== L0.access) throw new Error("erisim");
+      return Object.assign(L0, {owner:L0.demo || access === L0.access});
+    }
+    const r = await rpc("get_tree", {p_code:code, p_access:access || null});
+    return r ? norm(r) : null;
+  },
+  async add(code, c){
+    if (REMOTE && code !== "ORNEK") { const r = await rpc("add_card", {p_code:code, p_kind:c.t, p_design:c.d || null, p_message:c.m, p_signature:c.s}); return {id:r.id, token:r.token, at:Date.parse(r.at)}; }
+    if (db.trees[code].cards.length >= 300) throw new Error("dolu");
+    return {id:"c" + Date.now().toString(36) + pick("abcdefghjk", 3), token:"", at:Date.now(), no:pick("0123456789", 4)};
+  },
+  async del(code, id){
+    if (REMOTE && code !== "ORNEK") { const ok = await rpc("delete_card", {p_id:id, p_token:db.left[id] && db.left[id].t}); if (!ok) throw new Error("silinemedi"); }
+  },
+  async update(code, access, name, cfg){
+    if (REMOTE && code !== "ORNEK") return rpc("update_tree", {p_code:code, p_access:access, p_name:name, p_cfg:cfg});
+  }
+};
+
+/* ---------- çizim ---------- */
+function nazar(cx, cy, r){ return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#1E4FA8"/><circle cx="${cx}" cy="${cy}" r="${r*.64}" fill="${P}"/><circle cx="${cx}" cy="${cy}" r="${r*.42}" fill="#7FB3E0"/><circle cx="${cx}" cy="${cy}" r="${r*.2}" fill="#111"/>`; }
+function cardGlyph(c, x, y, i){
+  let body = "";
+  if (c.t === "nazar") body = `<line x1="0" y1="-8" x2="0" y2="1" stroke="#B49A69" stroke-width="1"/>${nazar(0, 12, 11)}`;
+  else if (c.t === "bilet") body = `<line x1="0" y1="-8" x2="0" y2="0" stroke="#B49A69" stroke-width="1"/><rect x="-18" y="0" width="36" height="20" rx="2" fill="#EADFB8" stroke="#B49A69" stroke-width=".8"/><line x1="-9" y1="2" x2="-9" y2="18" stroke="#B49A69" stroke-dasharray="2 2"/><text x="4" y="13.5" font-size="7.5" font-weight="700" text-anchor="middle" fill="#6D2620" font-family="Manrope,sans-serif">2027</text>`;
+  else { const d = design(c.d); body = `<line x1="0" y1="-8" x2="0" y2="0" stroke="#B49A69" stroke-width="1"/><rect x="-13" y="0" width="26" height="34" rx="2" fill="${d[2]}" stroke="${P}" stroke-width="1.6"/><g transform="translate(-9.5 3) scale(.32)">${ICONS[d[0]](d[2])}</g><circle cx="0" cy="28" r="4.6" fill="#9F3029"/><circle cx="0" cy="28" r="2.4" fill="none" stroke="#C9584F" stroke-width=".8"/>`; }
+  const cls = "card" + (c.id && c.id === newId ? " drop" : "");
+  return `<g transform="translate(${x} ${y})"><circle cx="0" cy="-8" r="1.6" fill="#B49A69"/><g class="${cls}" data-card="${esc(c.id || "")}" style="animation-delay:${c.id === newId ? 0 : -(i*0.7)}s" role="button" aria-label="Asılı ${c.t === "nazar" ? "nazar boncuğu" : c.t === "bilet" ? "kehanet bileti" : "kartpostal"}">${body}</g></g>`;
+}
+const SVGX = 'xmlns="http://www.w3.org/2000/svg"';
+function cardArt(c, seal){
+  if (c.t === "nazar") return `<svg ${SVGX} width="200" height="200" viewBox="0 0 60 60">${nazar(30, 30, 29)}<circle cx="21" cy="20" r="5" fill="#fff" opacity=".45"/></svg>`;
+  if (c.t === "bilet") return `<svg ${SVGX} width="300" height="168" viewBox="0 0 72 40"><rect x="1" y="1" width="70" height="38" rx="3" fill="#EADFB8" stroke="#B49A69" stroke-width="1.2"/><line x1="18" y1="5" x2="18" y2="35" stroke="#B49A69" stroke-dasharray="2 2"/>${seal ? `<circle cx="10" cy="20" r="4.5" fill="#9F3029"/>` : ""}<text x="45" y="17" font-size="6.5" font-weight="700" text-anchor="middle" fill="#6D2620" font-family="sans-serif" letter-spacing=".5">KEHANET</text><text x="45" y="31" font-size="12" font-weight="800" text-anchor="middle" fill="#6D2620" font-family="sans-serif">2027</text></svg>`;
+  const d = design(c.d);
+  return `<svg ${SVGX} width="220" height="290" viewBox="0 0 66 87"><rect x="1" y="1" width="64" height="85" rx="3" fill="${P}"/><rect x="4" y="4" width="58" height="79" rx="2" fill="${d[2]}"/><g transform="translate(9 6) scale(.8)">${ICONS[d[0]](d[2])}</g>${seal ? `<circle cx="33" cy="70" r="8" fill="#9F3029"/><circle cx="33" cy="70" r="5" fill="none" stroke="#C9584F" stroke-width="1.2"/>` : ""}</svg>`;
+}
+/* ---------- 3D ağaç (kütüphanesiz, canvas) ---------- */
+const Tree = (() => {
+  const cv = document.createElement("canvas");
+  cv.setAttribute("role", "img"); cv.tabIndex = 0;
+  cv.setAttribute("aria-label", "Döndürülebilen 3D yılbaşı ağacı. Sürükleyerek ya da ok tuşlarıyla çevir.");
+  const ctx = cv.getContext("2d");
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const TT = [[0.95,1.35,1.3,15],[1.55,1.15,1.0,13],[2.1,1.0,0.74,11],[2.62,0.88,0.5,9]];
+  const TAU = Math.PI * 2;
+  let W = 300, H = 300, dpr = 1, sc = 100, cy = 150, cx = 150;
+  let th = 0.5, ph = 0.16, zoom = 1, vel = 0, lastT = performance.now(), touched = 0, dragging = false;
+  let cfg = DEF, cards = [], mine = new Set(), hits = [], face = null, stage = null, seen = false;
+  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const env = y => { let r = 0; for (const [b, h, R] of TT) if (y >= b && y <= b + h) r = Math.max(r, R * (1 - (y - b) / h)); return r; };
+  const BAU = Array.from({length:16}, (_, i) => { const y = 1.22 + (i/15)*1.98; return {y, a:i*2.39996 + .5, r:env(y) + .035}; });
+  const LITE = Array.from({length:72}, (_, i) => { const u = i/71, y = 3.34 - u*2.3; return {y, a:u*TAU*3.4, r:env(y) + .015}; });
+  const SLOT = (() => { const per = [9,7,5,3], L = TT.map(([b, h], t) => Array.from({length:per[t]}, (_, k) => { const y = b + h*(k % 2 ? .25 : .12); return {a:k/per[t]*TAU + t*.9 + (k % 2)*.25, y, r:env(y) + .02}; })); const out = []; while (L.some(l => l.length)) L.forEach(l => l.length && out.push(l.shift())); return out; })();
+  const MAX = SLOT.length;
+
+  const rgb = h => [1,3,5].map(i => parseInt(h.slice(i, i+2), 16));
+  const mix = (h, t, w) => { const a = rgb(h), b = w ? [255,255,255] : [0,0,0]; return `rgb(${a.map((v, i) => Math.round(v + (b[i]-v)*t)).join()})`; };
+  const IMG = {};
+  const img = (k, svg) => { if (!IMG[k]) { const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); IMG[k] = im; } return IMG[k]; };
+  const X = SVGX;
+  const front = c => img(c.t === "nazar" ? "nazar" : c.t === "bilet" ? "bilet" : "k" + design(c.d)[0], cardArt(c, true));
+  const back = c => c.t === "nazar" ? front(c) : img("b" + c.t, c.t === "bilet"
+    ? `<svg ${X} width="300" height="168" viewBox="0 0 72 40"><rect x="1" y="1" width="70" height="38" rx="3" fill="#E2D5A8" stroke="#B49A69" stroke-width="1.2"/></svg>`
+    : `<svg ${X} width="220" height="290" viewBox="0 0 66 87"><rect x="1" y="1" width="64" height="85" rx="3" fill="#EFEDE4"/><g stroke="#C9C4B4" stroke-width="1"><path d="M10 50h30M10 58h30M10 66h30"/><path d="M46 12h12v15H46z" fill="none"/></g></svg>`);
+  const DIM = {kart:[.25,.33], bilet:[.36,.2], nazar:[.22,.22]};
+
+  function P(x, y, z){
+    const c = Math.cos(th), s = Math.sin(th), xr = x*c + z*s, zr = -x*s + z*c, k = 1/(1 - zr*.07);
+    return {x:cx + xr*sc*k, y:cy + (-(y - 1.75)*Math.cos(ph) + zr*Math.sin(ph))*sc*k, z:zr, k};
+  }
+  const onSurf = (r, a, y) => P(r*Math.sin(a), y, r*Math.cos(a));
+  function ellipse(x, y, rx, ry, a0, col, end = "rgba(0,0,0,0)"){
+    ctx.save(); ctx.translate(x, y); ctx.scale(1, Math.max(.01, ry/rx));
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(a0, col); g.addColorStop(1, end);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rx, 0, TAU); ctx.fill(); ctx.restore();
+  }
+  /* dal öbekleri: her katmanın yüzeyine dizilmiş, ışığa göre gölgelenen çam dalları */
+  const TUFT = TT.map(([b, h, R], ti) => {
+    const o = [], rings = 10;
+    for (let k = 0; k <= rings; k++) {
+      const u = .02 + k*(.8/rings), r = R*(1 - u), n = Math.max(4, Math.round(TAU*r/.14));
+      for (let j = 0; j < n; j++) o.push({u, a:j/n*TAU + k*.41 + ti*.2 + (rnd() - .5)*.12, r:r + .03, y:b + h*u - (k ? 0 : .01), s:(k ? .2 + .12*(1 - u) : .27)*(.8 + rnd()*.4), j:(rnd() - .5)*.4, v:rnd() < .5 ? 0 : 1, fl:rnd() < .5 ? -1 : 1});
+    }
+    return o;
+  });
+  const LV = 8; let SPR = [], sprFor = "";
+  const toRGB = h => rgb(h);
+  const lerp = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v)*t));
+  const css = a => `rgb(${a.join()})`;
+  function sprite(base, seedv){
+    const c = document.createElement("canvas"); c.width = 80; c.height = 100; const x = c.getContext("2d"); x.lineCap = "round";
+    let sd = seedv; const r = () => (sd = sd*16807 % 2147483647)/2147483647;
+    const dark = lerp(base, [0,0,0], .5), lite = lerp(base, [255,255,255], .28), mid2 = lerp(base, [0,0,0], .2);
+    const N = [];
+    for (let i = 0; i < 120; i++) {
+      const t = r(), side = r() < .5 ? -1 : 1, sx = 40 + t*4 + Math.sin(t*2)*2, sy = 4 + t*84;
+      const an = Math.PI/2 - side*(.45 + r()*.75)*(1 - t*.3), len = (7 + r()*15)*(1 - t*.35)*(.6 + Math.sin(Math.PI*Math.min(1, t*1.2 + .1))*.5);
+      const lit = (side < 0 ? .35 : -.1) + (1 - t)*.3 + r()*.5;
+      N.push({sx, sy, ex:sx + Math.cos(an)*len, ey:sy + Math.sin(an)*len, k:lit < .3 ? 0 : lit < .6 ? 1 : lit < .85 ? 2 : 3});
+    }
+    x.strokeStyle = css(dark); x.lineWidth = 2.2; x.beginPath(); x.moveTo(40, 3); x.quadraticCurveTo(44, 50, 43, 90); x.stroke();
+    [dark, mid2, base, lite].forEach((col, k) => { x.strokeStyle = css(col); x.lineWidth = k === 3 ? 1.3 : 1.7; x.beginPath(); N.filter(n => n.k === k).forEach(n => { x.moveTo(n.sx, n.sy); x.lineTo(n.ex, n.ey); }); x.stroke(); });
+    return c;
+  }
+  function sprites(){
+    if (sprFor === cfg.glaze) return; sprFor = cfg.glaze;
+    const g = toRGB(cfg.glaze), lo = lerp(g, [0,0,0], .55), hi = lerp(g, [255,255,240], .32);
+    SPR = Array.from({length:LV}, (_, i) => [1,2].map(v => sprite(i < LV/2 ? lerp(lo, g, i/(LV/2)) : lerp(g, hi, (i - LV/2)/(LV/2 - 1)), 7 + v*131)));
+  }
+  const LX = -.45, LY = .55, LZ = .7;
+  function tier(i){
+    const [b, h, R] = TT[i], G = cfg.glaze, ap = P(0, b + h*.86, 0), n = 96, ring = [];
+    for (let j = 0; j < n; j++) { const a = j/n*TAU; ring.push(P(R*.93*Math.sin(a), b + .02, R*.93*Math.cos(a))); }
+    let iM = 0, im = 0; ring.forEach((p, j) => { if (p.x > ring[iM].x) iM = j; if (p.x < ring[im].x) im = j; });
+    const walk = d => { const o = []; let z = 0; for (let j = (iM + d + n) % n; j !== im; j = (j + d + n) % n) { o.push(ring[j]); z += ring[j].z; } return [o, z]; };
+    const A = walk(1), B = walk(-1), arc = A[1] > B[1] ? A[0] : B[0];
+    ctx.beginPath(); ctx.moveTo(ap.x, ap.y); ctx.lineTo(ring[iM].x, ring[iM].y); arc.forEach(p => ctx.lineTo(p.x, p.y)); ctx.lineTo(ring[im].x, ring[im].y); ctx.closePath();
+    const g = ctx.createLinearGradient(ring[im].x, 0, ring[iM].x, 0); g.addColorStop(0, mix(G, .3, 0)); g.addColorStop(1, mix(G, .52, 0));
+    ctx.fillStyle = g; ctx.fill();
+    const L = [];
+    for (const q of TUFT[i]) {
+      const ang = q.a + th, f = Math.cos(ang); if (f < -.3) continue;
+      const sn = Math.sin(ang), p = P(q.r*Math.sin(q.a), q.y, q.r*Math.cos(q.a));
+      const d = Math.max(0, sn*.85*LX + .5*LY + f*.85*LZ);
+      const lv = Math.max(0, Math.min(LV - 1, Math.round((.05 + 1.05*d - .45*q.u)*(LV - 1))));
+      L.push({p, sn, f, q, lv});
+    }
+    L.sort((a, b) => a.p.z - b.p.z);
+    for (const o of L) {
+      const s = o.q.s*sc*o.p.k/100, sy = s*(.55 + .45*Math.min(1, Math.abs(o.sn) + .15));
+      const rot = o.sn*1.15 + o.q.j;
+      const c = Math.cos(rot), si = Math.sin(rot);
+      const sx = s*o.q.fl; ctx.setTransform(dpr*c*sx, dpr*si*sx, -dpr*si*sy, dpr*c*sy, dpr*o.p.x, dpr*o.p.y);
+      ctx.drawImage(SPR[o.lv][o.q.v], -40, -4);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  /* kaide: yuvarlak, beyaz, taneli bir kar diski */
+  const DR = 2.55, DT = .27, MH = DT;
+  const SPK = Array.from({length:380}, () => ({a:rnd()*TAU, r:Math.sqrt(rnd())*DR*.97, s:.6 + rnd()*.9, o:.18 + rnd()*.3}));
+  function pedestal(){
+    const ct = P(0, DT, 0), cb = P(0, 0, 0), rx = DR*sc*ct.k, ry = rx*Math.sin(ph), rb = DR*sc*cb.k, ryb = rb*Math.sin(ph);
+    ellipse(cb.x, cb.y + ryb*.35, rb*1.12, ryb*1.15 + 14, .5, "rgba(70,80,75,.24)", "rgba(70,80,75,0)");
+    ctx.beginPath(); ctx.moveTo(ct.x + rx, ct.y); ctx.lineTo(cb.x + rb, cb.y); ctx.ellipse(cb.x, cb.y, rb, ryb, 0, 0, Math.PI); ctx.lineTo(ct.x - rx, ct.y); ctx.ellipse(ct.x, ct.y, rx, ry, 0, Math.PI, 0, true); ctx.closePath();
+    const sg = ctx.createLinearGradient(cb.x - rb, 0, cb.x + rb, 0); sg.addColorStop(0, "#E6E8E3"); sg.addColorStop(.5, "#D7DAD3"); sg.addColorStop(1, "#BFC3BB");
+    ctx.fillStyle = sg; ctx.fill();
+    const vg = ctx.createLinearGradient(0, ct.y, 0, cb.y + ryb); vg.addColorStop(0, "rgba(255,255,255,.25)"); vg.addColorStop(1, "rgba(90,100,90,.18)"); ctx.fillStyle = vg; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(ct.x, ct.y, rx, ry, 0, 0, TAU);
+    const tg = ctx.createRadialGradient(ct.x - rx*.25, ct.y - ry*.4, rx*.05, ct.x, ct.y, rx); tg.addColorStop(0, "#FAFBF8"); tg.addColorStop(.75, "#F1F3EE"); tg.addColorStop(1, "#E4E7E0");
+    ctx.fillStyle = tg; ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.ellipse(ct.x, ct.y + .5, rx - .5, ry, 0, 0, Math.PI); ctx.stroke();
+    for (const q of SPK) { const p = P(q.r*Math.sin(q.a), DT, q.r*Math.cos(q.a)); ctx.fillStyle = `rgba(110,120,110,${q.o})`; ctx.fillRect(p.x, p.y, q.s*p.k, q.s*p.k*.8); }
+    ellipse(ct.x, ct.y, 1.15*sc, 1.15*sc*Math.sin(ph) + 6, .2, "rgba(50,65,55,.2)", "rgba(50,65,55,0)");
+  }
+  /* kar yağışı */
+  const FL = Array.from({length:110}, () => ({a:rnd()*TAU, r:.3 + Math.sqrt(rnd())*2.5, y:DT + rnd()*4.2, v:.18 + rnd()*.22, s:1.3 + rnd()*1.9, p:rnd()*TAU}));
+  let snowT = 0;
+  function flake(q, p){
+    const r = q.s*p.k;
+    ctx.globalAlpha = p.z < 0 ? .55 : .95;
+    ctx.fillStyle = "rgba(150,168,190,.55)"; ctx.beginPath(); ctx.arc(p.x, p.y + .6, r + .7, 0, TAU); ctx.fill();
+    ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, TAU); ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+  const LC = {sicak:["#FFD27A","#FFE3A3"], renkli:["#FF6B6B","#FFD166","#6EE7B7","#7DD3FC","#C4B5FD"]};
+  function light(p, i, t){
+    const cols = LC[cfg.lights], c = cols[i % cols.length], f = RM ? 1 : .6 + .4*Math.sin(t*2.3 + i*1.93), r = .022*sc*p.k;
+    const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r*4.2); g.addColorStop(0, c); g.addColorStop(1, "rgba(255,220,150,0)");
+    ctx.globalAlpha = (p.z < 0 ? .25 : .5)*f; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, r*4.2, 0, TAU); ctx.fill();
+    ctx.globalAlpha = p.z < 0 ? .6 : 1; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, TAU); ctx.fill(); ctx.globalAlpha = 1;
+  }
+  const BC = ["#9F3029","#E3C27A","#F6F7F2","#9ABAC9","#C18A8F","#3D7A7F"];
+  function bauble(p, i){
+    const c = BC[i % BC.length], r = .068*sc*p.k, s = cfg.baubles;
+    ctx.fillStyle = "#B49A69"; ctx.fillRect(p.x - r*.28, p.y - r*1.22, r*.56, r*.36);
+    const g = ctx.createRadialGradient(p.x - r*.35, p.y - r*.4, r*.08, p.x, p.y, r);
+    g.addColorStop(0, mix(c, s === "seramik" ? .18 : .6, 1)); g.addColorStop(.55, c); g.addColorStop(1, mix(c, s === "cam" ? .5 : .3, 0));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, TAU); ctx.fill();
+    if (s === "vintage") { ctx.fillStyle = "rgba(255,255,255,.5)"; ctx.fillRect(p.x - r*.98, p.y - r*.16, r*1.96, r*.32); }
+    if (s === "cam") { ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.beginPath(); ctx.ellipse(p.x - r*.38, p.y - r*.4, r*.22, r*.13, -.6, 0, TAU); ctx.fill(); }
+  }
+  function card(o, t, now){
+    const {c, a, y, r} = o, p = onSurf(r, a, y), f = Math.cos(a + th), [dw, dh] = DIM[c.t] || DIM.kart;
+    const w = dw*sc*p.k, h = dh*sc*p.k, str = .045*sc*p.k;
+    if (o.hid) return;
+    const off = 0, e = o.st ? now - o.st : 1e9;
+    if (e > 3000) o.st = 0;
+    const sw = RM ? 0 : Math.sin(t*1.3 + o.i*1.7)*.06 + (e < 3000 ? Math.sin(e/115)*.42*Math.exp(-e/620) : 0);
+    ctx.save(); ctx.translate(p.x, p.y + off); ctx.rotate(sw);
+    ctx.fillStyle = "#B49A69"; ctx.beginPath(); ctx.arc(0, 0, 1.8, 0, TAU); ctx.fill();
+    ctx.strokeStyle = "#B49A69"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, str); ctx.stroke();
+    const fx = Math.max(Math.abs(f), .07); ctx.scale(fx, 1);
+    const im = f >= 0 ? front(c) : back(c);
+    ctx.shadowColor = "rgba(0,0,0,.25)"; ctx.shadowBlur = 6*p.k; ctx.shadowOffsetY = 2;
+    if (im.complete && im.naturalWidth) ctx.drawImage(im, -w/2, str, w, h); else { ctx.fillStyle = P; ctx.fillRect(-w/2, str, w, h); }
+    ctx.shadowColor = "transparent";
+    const shade = (1 - Math.abs(f))*.45 + (p.z < 0 ? .15 : 0);
+    if (shade > .02 && c.t !== "nazar") { ctx.fillStyle = `rgba(0,0,0,${shade})`; ctx.fillRect(-w/2, str, w, h); }
+    ctx.restore();
+    if (e < 1100 && !RM) {
+      const q = e/1100, cx = p.x, cyy = p.y + str + h*.5, R0 = (.12 + q*.38)*sc;
+      ctx.globalAlpha = 1 - q; ctx.strokeStyle = "#F3D58A"; ctx.lineWidth = 2*(1 - q) + .5; ctx.beginPath(); ctx.arc(cx, cyy, R0*.8, 0, TAU); ctx.stroke();
+      for (let k = 0; k < 14; k++) { const an = k*TAU/14 + o.i, d = R0*(.6 + (k % 3)*.18); ctx.fillStyle = k % 2 ? "#FFF6D8" : "#E3C27A"; ctx.beginPath(); ctx.arc(cx + Math.cos(an)*d, cyy + Math.sin(an)*d - q*8, (k % 2 ? 2.6 : 1.8)*(1 - q*.5), 0, TAU); ctx.fill(); }
+      ctx.globalAlpha = 1;
+    }
+    if (mine.has(c.id) && !o.hid) {
+      const tx = "Senin hediyen", ly = p.y + off - 10*p.k - 8;
+      ctx.font = `700 ${Math.round(12*Math.min(1.25, p.k))}px Manrope, system-ui, sans-serif`;
+      const tw = ctx.measureText(tx).width + 18, th2 = 22*Math.min(1.25, p.k), bob = RM ? 0 : Math.sin(t*2.4)*2;
+      ctx.globalAlpha = p.z < 0 ? .35 : 1;
+      ctx.fillStyle = "#9F3029"; ctx.beginPath(); ctx.roundRect(p.x - tw/2, ly - th2 + bob, tw, th2, th2/2); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(p.x - 5, ly + bob - .5); ctx.lineTo(p.x + 5, ly + bob - .5); ctx.lineTo(p.x, ly + 5 + bob); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(tx, p.x, ly - th2/2 + bob + .5);
+      ctx.globalAlpha = 1;
+    }
+    if (p.z > 0 && f > .3) hits.push({id:c.id || "", x0:p.x - w*fx/2 - 8, x1:p.x + w*fx/2 + 8, y0:p.y + off - 4, y1:p.y + off + str + h + 8});
+  }
+  function topper(t){
+    const p = P(0, 3.52, 0), f = Math.cos(th), s = .2*sc*p.k, k = cfg.topper;
+    if (cfg.lights !== "yok") ellipse(p.x, p.y - s*.7, s*2.2, s*2.2, 0, "rgba(255,224,150,.45)", "rgba(255,224,150,0)");
+    ctx.save(); ctx.translate(p.x, p.y - s*.75); ctx.scale(Math.max(Math.abs(f), .1), 1);
+    const g = ctx.createLinearGradient(-s, -s, s, s); g.addColorStop(0, f >= 0 ? "#F6E2A6" : "#D9B964"); g.addColorStop(1, f >= 0 ? "#C9A14E" : "#9C7A35");
+    ctx.fillStyle = g;
+    if (k === "yildiz") { ctx.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? s*.45 : s, an = -Math.PI/2 + i*Math.PI/5; ctx.lineTo(r*Math.cos(an), r*Math.sin(an)); } ctx.closePath(); ctx.fill(); }
+    else if (k === "elmas") { ctx.beginPath(); ctx.moveTo(0, -s*1.15); ctx.lineTo(s*.68, 0); ctx.lineTo(0, s*1.15); ctx.lineTo(-s*.68, 0); ctx.closePath(); ctx.fill(); ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.beginPath(); ctx.moveTo(0, -s*1.15); ctx.lineTo(-s*.68, 0); ctx.lineTo(0, 0); ctx.closePath(); ctx.fill(); }
+    else if (k === "cicek") { for (let i = 0; i < 5; i++) { const an = -Math.PI/2 + i*TAU/5; ctx.beginPath(); ctx.arc(Math.cos(an)*s*.52, Math.sin(an)*s*.52, s*.42, 0, TAU); ctx.fill(); } ctx.fillStyle = "#9F3029"; ctx.beginPath(); ctx.arc(0, 0, s*.3, 0, TAU); ctx.fill(); }
+    else { ctx.scale(s/20, s/20); ctx.fill(new Path2D(k === "kalp" ? "M0 18C-30 0-20-24 0-12C20-24 30 0 0 18Z" : "M6-19A19 19 0 1 0 6 19A15 15 0 1 1 6-19Z")); }
+    ctx.restore();
+  }
+  function draw(now){
+    const t = now/1000, G = cfg.glaze;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); hits = [];
+    sprites();
+    if (cfg.lights !== "yok") ellipse(cx, P(0, 2.2, 0).y, 2*sc, 2*sc, 0, cfg.lights === "sicak" ? "rgba(255,238,200,.45)" : "rgba(235,230,255,.35)", cfg.lights === "sicak" ? "rgba(255,238,200,0)" : "rgba(235,230,255,0)");
+    const it = [];
+    if (!RM) {
+      const dt = snowT ? Math.min(.05, (now - snowT)/1000) : 0; snowT = now;
+      for (const q of FL) {
+        q.y -= q.v*dt; q.a += dt*.03;
+        if (q.y < DT + .02) { q.y = 4.3; q.a = rnd()*TAU; q.r = .3 + Math.sqrt(rnd())*2.5; }
+        const dx = Math.sin(t*.8 + q.p)*.08, p = P(q.r*Math.sin(q.a) + dx, q.y, q.r*Math.cos(q.a));
+        it.push({z:p.z, d:() => flake(q, p)});
+      }
+    }
+    if (cfg.lights !== "yok") {
+      const L = LITE.map(l => onSurf(l.r, l.a, l.y));
+      for (let i = 1; i < L.length; i++) it.push({z:(L[i].z + L[i-1].z)/2 - .001, d:() => { ctx.strokeStyle = "rgba(40,35,25,.55)"; ctx.lineWidth = .9; ctx.beginPath(); ctx.moveTo(L[i-1].x, L[i-1].y); ctx.quadraticCurveTo((L[i-1].x + L[i].x)/2, (L[i-1].y + L[i].y)/2 + 2.5, L[i].x, L[i].y); ctx.stroke(); }});
+      L.forEach((p, i) => it.push({z:p.z, d:() => light(p, i, t)}));
+    }
+    if (cfg.baubles !== "yok") BAU.forEach((b, i) => { const p = onSurf(b.r, b.a, b.y); it.push({z:p.z, d:() => bauble(p, i)}); });
+    cards.forEach(o => { const z = o.r*Math.cos(o.a + th) + .05; it.push({z, d:() => card(o, t, now)}); });
+    it.sort((a, b) => a.z - b.z);
+    pedestal();
+    it.filter(o => o.z < 0).forEach(o => o.d());
+    const tb = P(0, DT, 0), tt = P(0, 1.12, 0), tw = .15*sc*tb.k;
+    const tg = ctx.createLinearGradient(tb.x - tw, 0, tb.x + tw, 0); tg.addColorStop(0, "#9A7155"); tg.addColorStop(.35, "#7A5640"); tg.addColorStop(1, "#3E2A1E");
+    ctx.fillStyle = tg; ctx.beginPath(); ctx.moveTo(tt.x - tw*.78, tt.y); ctx.lineTo(tt.x + tw*.78, tt.y); ctx.lineTo(tb.x + tw, tb.y); ctx.lineTo(tb.x - tw, tb.y); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(40,25,15,.35)"; ctx.lineWidth = 1.2;
+    for (let k = 0; k < 7; k++) { const a = k*.9 + th, sn = Math.sin(a); if (Math.cos(a) < 0) continue; const x0 = tb.x + sn*tw*.85, x1 = tt.x + sn*tw*.68; ctx.beginPath(); ctx.moveTo(x0, tb.y - 2); ctx.bezierCurveTo(x0 + 2, (tb.y*2 + tt.y)/3, x1 - 2, (tb.y + tt.y*2)/3, x1, tt.y + 4); ctx.stroke(); }
+    ctx.fillStyle = "rgba(40,30,20,.35)"; ctx.beginPath(); ctx.ellipse(tb.x, tb.y, tw*1.15, tw*1.15*Math.sin(ph) + 1.5, 0, 0, TAU); ctx.fill();
+    TT.forEach((T, i) => {
+      if (i) { const q = P(0, T[0] - .03, 0); ellipse(q.x, q.y, T[2]*1.15*sc*q.k, T[2]*sc*q.k*Math.sin(ph) + T[2]*.2*sc, .35, "rgba(0,0,0,.45)"); }
+      tier(i);
+    });
+    it.filter(o => o.z >= 0).forEach(o => o.d());
+    topper(t);
+  }
+  function frame(now){
+    const dt = Math.min(64, now - lastT); lastT = now;
+    if (cv.isConnected && stage?.isConnected && W > 10) {
+      if (face !== null) { const d = face - th; th += d*Math.min(1, dt/220); if (Math.abs(d) < .002) face = null; }
+      else if (!dragging) { if (Math.abs(vel) > .00005) { th += vel*dt; vel *= Math.pow(.94, dt/16); } else if (!RM && now - touched > 2600) th += dt*.00016; }
+      draw(now);
+    }
+    requestAnimationFrame(frame);
+  }
+  function resize(){
+    if (!stage || !stage.isConnected) return;
+    const br = document.body.getBoundingClientRect(), sr = stage.getBoundingClientRect(), mn = document.querySelector("main").getBoundingClientRect();
+    W = document.documentElement.clientWidth; H = Math.max(innerHeight, Math.ceil(mn.bottom - br.top + 30)); dpr = Math.min(2, devicePixelRatio || 1);
+    cv.style.width = W + "px"; cv.style.height = H + "px"; cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+    sc = Math.min(W < 700 ? W/3.8 : W*.0824, sr.height/4.3); cx = sr.left - br.left + sr.width/2; cy = sr.top - br.top + sr.height*.5;
+  }
+  const ro = new ResizeObserver(resize);
+  const pts = new Map(); let sx = 0, sy = 0, lx = 0, ly = 0, pinch = 0, z0 = 1;
+  function bind(el){
+    el.tabIndex = 0; el.setAttribute("role", "img"); el.setAttribute("aria-label", "Döndürülebilen 3D yılbaşı ağacı. Sürükleyerek ya da ok tuşlarıyla çevir.");
+    el.addEventListener("pointerdown", e => {
+      el.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+      touched = performance.now(); face = null; vel = 0;
+      if (!seen) { seen = true; el.querySelector(".hint")?.classList.add("hide"); }
+      sx = lx = e.clientX; sy = ly = e.clientY; dragging = false;
+    });
+    el.addEventListener("pointermove", e => {
+      if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pts.size > 1) { dragging = true; return; }
+      const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
+      if (Math.hypot(e.clientX - sx, e.clientY - sy) > 6) dragging = true;
+      th += dx*.009; ph = Math.min(.55, Math.max(.02, ph + dy*.004)); vel = dx*.009/16; touched = performance.now();
+    });
+    const up = e => {
+      pts.delete(e.pointerId); touched = performance.now();
+      if (!dragging && e.type === "pointerup") {
+        const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        const h = [...hits].reverse().find(q => x >= q.x0 && x <= q.x1 && y >= q.y0 && y <= q.y1);
+        if (h) tapCard(h.id);
+      }
+      if (!pts.size) dragging = false;
+    };
+    el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+    el.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { th -= .25; touched = performance.now(); } if (e.key === "ArrowRight") { th += .25; touched = performance.now(); } });
+  }
+  cv.id = "tree3d"; cv.removeAttribute("tabindex"); cv.setAttribute("aria-hidden", "true"); cv.removeAttribute("role"); cv.removeAttribute("aria-label");
+  ro.observe(document.body); addEventListener("resize", resize);
+  requestAnimationFrame(frame);
+  return {
+    MAX,
+    mount(el, c, list, nid, my){ mine = new Set(my || []); if (stage) ro.unobserve(stage); stage = el; if (!cv.isConnected) document.body.prepend(cv); bind(el); pts.clear(); dragging = false; if (seen) el.querySelector(".hint")?.classList.add("hide"); ro.observe(el); resize(); this.set(c, list, nid, my); },
+    pos(id){
+      const o = cards.find(q => q.c.id === id); if (!o || !stage) return null;
+      const p = onSurf(o.r, o.a, o.y), [dw, dh] = DIM[o.c.t] || DIM.kart, w = dw*sc*p.k, h = dh*sc*p.k, r = cv.getBoundingClientRect();
+      return {x:r.left + p.x, y:r.top + p.y + .045*sc*p.k + h/2, w};
+    },
+    reveal(id){ const o = cards.find(q => q.c.id === id); if (o) { o.hid = false; o.st = performance.now(); touched = performance.now() + 2500; } },
+    set(c, list, nid, my){
+      if (my) mine = new Set(my);
+      cfg = Object.assign({}, DEF, c);
+      cards = (list || []).slice(0, MAX).map((x, i) => Object.assign({c:x, i, st:0, hid:!!(x.id && x.id === nid)}, SLOT[i]));
+      const n = cards.find(o => o.hid);
+      if (n) { let tg = -n.a; while (tg - th > Math.PI) tg -= TAU; while (th - tg > Math.PI) tg += TAU; face = tg; touched = performance.now() + 2000; }
+    }
+  };
+})();
+
+/* ---------- görünümler ---------- */
+const app = $("#app");
+function render(){
+  const T = S.code && db.trees[S.code];
+  if (S.view === "tree" && T) return renderTree(T);
+  S.view = "home";
+  app.innerHTML = `<div class="hero"><h1>Ağacını arkadaşların süslesin.</h1><p>Arkadaşların kart asar, 26 Aralık'ta açarsın.</p></div>
+  <div class="stage" id="stage"><p class="hint">${draft ? "Sürükle, döndür" : "Örnek ağaç · sürükle"}</p></div>
+  <div class="cta"><button class="btn" data-act="create">Ağacımı oluştur</button>
+  <button class="link" data-act="demo">Önce <b>örnek bir ağaca göz at</b></button>
+  <button class="ghost" data-act="open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-4 4 3 3"/></svg>Ağacın var mı? <b>Kodunla aç</b></button>
+  ${REMOTE ? "" : `<p class="note" style="margin:4px 0 0">Prototip · veriler yalnızca bu cihazda saklanır</p>`}</div>`;
+  Tree.mount($("#stage"), draft || DEF, draft ? [] : SAMPLE);
+}
+function renderTree(T){
+  const own = S.role === "owner", open = isOpen(T), n = T.cards.length;
+  const mine = T.cards.filter(c => db.left[c.id] && Date.now() - db.left[c.id].at < 864e5);
+  app.innerHTML = `<div class="hero"><h1>${esc(gen(T.name))} ağacı</h1>
+  <p>${own ? (open ? "Mühürler açıldı. Okumak için karta dokun." : "Kimin astığını görürsün, mesajlar 26 Aralık'ta açılır.") : open ? "Mühürler açıldı, artık kart asılamıyor." : "Kartını as, 26 Aralık'ta yalnızca sahibi okur."}</p>
+  <div class="meta">${T.demo ? `<span class="pill">Örnek ağaç</span>` : ""}<span class="pill">${n} çam sakızı asılı</span>${open ? `<span class="pill red">Mühürler açık</span>` : `<span class="pill" id="cd">26 Aralık'a ${left(T)}</span>`}</div>${n === 0 ? `<p class="empty">${own ? "Henüz kart yok. Linkini paylaş, dallar dolsun." : "Henüz kart yok. İlk kartı sen as!"}</p>` : ""}</div>
+  <div class="stage" id="stage"><p class="hint">Sürükle, döndür</p>${n > Tree.MAX ? `<span class="pill more">+${n - Tree.MAX} kart daha</span>` : ""}</div>
+  <div class="cta">${own
+    ? `<button class="btn" data-act="share">Ağacımı paylaş</button><div class="row"><button class="ghost" data-act="codes">Kodlarım</button><button class="ghost" data-act="edit">Ağacı düzenle</button></div>`
+    : `${open ? "" : `<button class="btn" data-act="leave">Bir çam sakızı bırak</button>`}${mine.map(c => `<button class="link" data-act="del" data-id="${esc(c.id)}"><b>Kartımı sil</b> · ${Math.ceil((864e5 - (Date.now() - db.left[c.id].at))/36e5)} saat kaldı</button>`).join("")}<button class="link" data-act="home">Sen de <b>ağacını oluştur</b></button>`}
+  </div>
+  ${testMode(T) ? `<div class="demo"><span>${T.demo ? "Örnek ağaç:" : "Prototip:"}</span><button data-act="role">${own ? "Ziyaretçi gözüyle bak" : "Sahip gözüyle bak"}</button><button data-act="jump">${S.forceOpen ? "Bugüne dön" : "26 Aralık'a atla"}</button></div>` : ""}`;
+  Tree.mount($("#stage"), T.cfg, T.cards, newId, own ? [] : T.cards.filter(c => db.left[c.id]).map(c => c.id));
+}
+
+/* ---------- sayfa altı pencereleri ---------- */
+const sheet = $("#sheet"), scrim = $("#scrim");
+let onClose = null;
+function openSheet(title, sub, body, foot, low){
+  sheet.className = "sheet" + (low ? " low" : "");
+  sheet.innerHTML = `<div class="grab"></div><div class="sh"><div><h2 id="shTitle">${title}</h2>${sub ? `<p>${sub}</p>` : ""}</div><button class="ico" data-act="close" aria-label="Kapat"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="sb">${body}</div>${foot ? `<div class="sf">${foot}</div>` : ""}`;
+  requestAnimationFrame(() => { sheet.classList.add("on"); scrim.classList.add("on"); });
+}
+function closeSheet(){ sheet.classList.remove("on"); scrim.classList.remove("on"); const f = onClose; onClose = null; if (f) f(); }
+scrim.onclick = closeSheet;
+addEventListener("keydown", e => { if (e.key === "Escape" && sheet.classList.contains("on")) closeSheet(); });
+let tt;
+function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2800); }
+const radios = (name, list, cur) => list.map(([k, l]) => `<button type="button" class="opt" role="radio" data-r="${name}" data-v="${k}" aria-checked="${k === cur}">${l}</button>`).join("");
+
+function createSheet(edit){
+  const T = edit && db.trees[S.code];
+  draft = Object.assign({}, DEF, T ? T.cfg : {});
+  const nm = T ? T.name : "";
+  document.body.classList.add("drafting");
+  if (!edit) render();
+  const gname = GLAZES.find(g => g[1] === draft.glaze)?.[0] || "";
+  openSheet(edit ? "Ağacını düzenle" : "Ağacını oluştur", "Görünüşünü seç. İstediğin zaman değiştirebilirsin.",
+   `<label class="l" for="nm">Adın</label><input class="in" id="nm" maxlength="24" placeholder="Ayşe" value="${esc(nm)}" autocomplete="given-name">
+    <div class="l">Renk<span id="gn">${gname}</span></div><div class="sw" role="radiogroup" aria-label="Renk">${GLAZES.map(([n, c]) => `<button type="button" role="radio" data-r="glaze" data-v="${c}" data-n="${n}" aria-label="${n}" aria-checked="${c === draft.glaze}" style="background:${c}"></button>`).join("")}</div>
+    <div class="l">Tepe süsü</div><div class="opts" role="radiogroup">${radios("topper", TOPPERS, draft.topper)}</div>
+    <div class="l">Işıklar</div><div class="opts" role="radiogroup">${radios("lights", LIGHTS, draft.lights)}</div>
+    <div class="l">Süsler</div><div class="opts" role="radiogroup">${radios("baubles", BAUBLES, draft.baubles)}</div>`,
+   `<button class="btn wide" data-act="${edit ? "saveEdit" : "make"}">${edit ? "Kaydet" : "Ağacımı oluştur"}</button><p class="note">Ücretsiz, hesap açmana gerek yok.</p>`, true);
+  onClose = () => { draft = null; document.body.classList.remove("drafting"); render(); };
+}
+function preview(){
+  const T = S.view === "tree" && db.trees[S.code];
+  Tree.set(draft, T ? T.cards : []);
+}
+async function makeTree(){
+  const nm = $("#nm").value.trim();
+  if (!nm) { $("#nm").focus(); toast("Önce adını yaz."); return; }
+  if (busy) return; busy = true; const b = $('[data-act="make"]'); if (b) { b.disabled = true; b.textContent = "Oluşturuluyor…"; }
+  try {
+    const r = await API.create(nm, Object.assign({}, draft));
+    db.owned[r.code] = r.access; save();
+    onClose = null; draft = null; document.body.classList.remove("drafting"); closeSheet();
+    await openTree(r.code);
+    setTimeout(() => codesSheet(true), 350);
+  } catch (e) { fail(e); if (b) { b.disabled = false; b.textContent = "Ağacımı oluştur"; } }
+  busy = false;
+}
+async function openTree(code, access, quiet){
+  code = String(code || "").trim().toUpperCase();
+  const acc = access || db.owned[code];
+  let T = null;
+  try { T = await API.get(code, acc); }
+  catch (e) {
+    if (e.message === "erisim" && !access) { delete db.owned[code]; save(); try { T = await API.get(code); } catch (e2) { fail(e2); return false; } }
+    else { fail(e); return false; }
+  }
+  if (!T) { if (!quiet) toast(ERR.yok); return false; }
+  db.trees[code] = T;
+  if (access) { db.owned[code] = access; save(); }
+  S = {view:"tree", code, role:T.owner ? "owner" : "visitor", forceOpen:false};
+  if (REMOTE && code !== "ORNEK") { try { history.replaceState(null, "", "/" + code); } catch (e) {} }
+  render(); scrollTo(0, 0);
+  return true;
+}
+function codesSheet(first){
+  const T = db.trees[S.code];
+  openSheet(first ? "Ağacın hazır" : "Kodların", first ? "Bu iki kodu sakla. Başka telefondan ağacına bunlarla girersin." : "Başka telefondan ağacına bu kodlarla girersin.",
+   `<div class="code"><div><small>Ağaç kodu</small><b>${esc(T.code)}</b></div><div><small>Erişim kodu</small><b>${esc(db.owned[T.code] || T.access || "")}</b></div></div>
+    <p class="warn">Ekran görüntüsünü al ya da kendine mesaj at. Erişim kodu olmadan ağacına sahibi olarak giremezsin.</p>`,
+   `<button class="btn wide" data-act="${first ? "share" : "close"}">${first ? "Ağacımı paylaş" : "Tamam"}</button>`);
+}
+function shareSheet(){
+  const T = db.trees[S.code], url = shareBase() + T.code;
+  const msg = `Ağacıma bir çam sakızı as, 26 Aralık'ta açacağım: ${url}`;
+  openSheet("Ağacını paylaş", "Linki açan herkes ağacına kart asabilir.",
+   `<div class="in" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="overflow-wrap:anywhere">${esc(url)}</span></div>
+    ${REMOTE && !T.demo ? `<div style="height:14px"></div>` : `<p class="note" style="text-align:left;margin:6px 2px 14px">${T.demo ? "Bu örnek ağacın linki paylaşılamaz." : "Prototipte örnek bir adres gösteriliyor."}</p>`}
+    <div class="types"><button class="type" data-act="copy" data-t="${esc(url)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span><b>Linki kopyala</b><small>Instagram bio'na ya da hikâyene ekle</small></span></button>
+    <a class="type" style="text-decoration:none;color:inherit" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/></svg><span><b>WhatsApp'ta gönder</b><small>Hazır mesajla birlikte</small></span></a></div>`, "");
+}
+function openSheetCode(){
+  openSheet("Kodunla aç", "Ağaç kodunu yaz. Sahibiysen erişim kodunu da ekle.",
+   `<label class="l" for="oc">Ağaç kodu</label><input class="in" id="oc" maxlength="6" placeholder="K7RM2P" autocapitalize="characters" style="text-transform:uppercase">
+    <label class="l" for="oa">Erişim kodu <span style="font-weight:400;color:var(--mute)">(isteğe bağlı)</span></label><input class="in" id="oa" maxlength="9" placeholder="1234-5678" inputmode="numeric">`,
+   `<button class="btn wide" data-act="doOpen">Ağacı aç</button>`);
+}
+async function doOpen(){
+  const c = $("#oc").value.trim().toUpperCase(), a = $("#oa").value.trim();
+  if (c.length !== 6 && c !== "ORNEK") { toast("Ağaç kodu 6 karakter."); return; }
+  if (busy) return; busy = true;
+  if (await openTree(c, a)) closeSheet();
+  busy = false;
+}
+let L = {t:"kart", d:"galata"};
+function leaveSheet(){
+  const T = db.trees[S.code];
+  if (T.cards.length >= 300) { toast(ERR.dolu); return; }
+  L = {t:"kart", d:"galata"};
+  openSheet("Bir çam sakızı bırak", `${esc(gen(T.name))} ağacına as. 26 Aralık'a kadar mühürlü kalır.`,
+   `<div class="l" style="margin-top:6px">Ne asmak istersin?</div><div class="types" role="radiogroup">${TYPES.map(([k, n, s]) => `<button type="button" class="type" role="radio" data-r="ltype" data-v="${k}" aria-checked="${k === L.t}"><svg width="40" height="44" viewBox="-20 -10 40 50" aria-hidden="true">${cardGlyph({t:k, d:"galata"}, 0, 0, 0).replace(' class="card"', "").replace('data-card=', 'data-x=')}</svg><span><b>${n}</b><small>${s}</small></span></button>`).join("")}</div>
+    <div id="dz"><div class="l">Kartpostal</div><div class="designs" role="radiogroup">${DESIGNS.map(([k, n, b]) => `<button type="button" class="design" role="radio" data-r="ldesign" data-v="${k}" aria-checked="${k === L.d}"><svg viewBox="0 0 60 75" style="background:${b}"><g transform="translate(0 7)">${ICONS[k](b)}</g></svg>${n}</button>`).join("")}</div></div>
+    <label class="l" for="msg" id="ml">Mesajın</label><textarea class="in" id="msg" maxlength="280" placeholder="Yeni yılda seninle daha çok vapur yolculuğu..."></textarea><div class="count"><span id="mc">0</span>/280</div>
+    <label class="l" for="sig">İmzan</label><input class="in" id="sig" maxlength="24" placeholder="Mehmet">`,
+   `<button class="btn wide" data-act="hang">Mühürle ve as</button><p class="note">Astıktan sonra 24 saat içinde silebilirsin.</p>`);
+}
+function syncLeave(){
+  $("#dz").style.display = L.t === "kart" ? "" : "none";
+  $("#ml").textContent = L.t === "bilet" ? "Kehanetin (2027'de…)" : L.t === "nazar" ? "Dileğin" : "Mesajın";
+  $("#msg").placeholder = L.t === "bilet" ? "...nihayet ehliyetini alacaksın." : L.t === "nazar" ? "Yeni yıl sana sağlık, huzur ve bol kahkaha getirsin." : "Yeni yılda seninle daha çok vapur yolculuğu...";
+}
+async function hang(){
+  const m = $("#msg").value.trim(), g = $("#sig").value.trim();
+  if (m.length < 3) { $("#msg").focus(); toast("Birkaç kelime yaz."); return; }
+  if (!g) { $("#sig").focus(); toast("İmzanı ekle."); return; }
+  if (busy) return; busy = true;
+  const b = $('[data-act="hang"]'); if (b) { b.disabled = true; b.textContent = "Asılıyor…"; }
+  const T = db.trees[S.code], c = {t:L.t, m, s:g};
+  if (L.t === "kart") c.d = L.d;
+  try {
+    const r = await API.add(T.code, c);
+    c.id = r.id; c.at = r.at; c.no = r.no || "";
+    if (REMOTE && !T.demo) { delete c.m; delete c.s; }
+    T.cards.push(c); db.left[c.id] = {at:r.at, t:r.token}; save();
+    newId = c.id; closeSheet(); render(); newId = null;
+    flyIn(Object.assign({}, c, {m, s:g}));
+  } catch (e) { fail(e); if (b) { b.disabled = false; b.textContent = "Mühürle ve as"; } }
+  busy = false;
+}
+function flyIn(c){
+  const done = () => { Tree.reveal(c.id); toast("Asıldı! Senin hediyen artık ağaçta."); };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !Element.prototype.animate) { done(); return; }
+  const el = document.createElement("div");
+  el.className = "fly " + c.t;
+  el.innerHTML = `<div class="fc">${cardArt(c, false)}${c.t === "nazar" ? `<i class="glint"></i>` : `<i class="seal"></i>`}</div><p class="fl">${c.t === "nazar" ? "Dilek boncuğa işleniyor" : "Mumla mühürleniyor"}</p>`;
+  document.body.append(el);
+  const fc = el.querySelector(".fc"), mk = el.querySelector(".seal,.glint"), lbl = el.querySelector(".fl");
+  const T0 = "translate(-50%,-50%)";
+  el.animate([{opacity:0, transform:T0 + " scale(.55) rotate(-8deg)"}, {opacity:1, transform:T0 + " scale(1) rotate(0)"}], {duration:380, easing:"cubic-bezier(.2,.9,.3,1.25)", fill:"forwards"});
+  mk.animate([{opacity:0, transform:"translate(-50%,-50%) scale(2.8) rotate(-25deg)"}, {opacity:1, transform:"translate(-50%,-50%) scale(.88) rotate(0)", offset:.75}, {opacity:1, transform:"translate(-50%,-50%) scale(1)"}], {delay:430, duration:360, easing:"ease-in", fill:"both"});
+  fc.animate([{transform:"scale(1)"}, {transform:"scale(.95)"}, {transform:"scale(1)"}], {delay:700, duration:220, easing:"ease-out"});
+  lbl.animate([{opacity:0}, {opacity:1}], {delay:200, duration:250, fill:"both"});
+  setTimeout(() => {
+    lbl.animate([{opacity:1}, {opacity:0}], {duration:150, fill:"forwards"});
+    const r = Tree.pos(c.id);
+    if (!r) { el.remove(); done(); return; }
+    const dx = r.x - innerWidth/2, dy = r.y - innerHeight/2, k = r.w/fc.offsetWidth;
+    const a = el.animate([
+      {transform:T0 + " scale(1) rotate(0)"},
+      {transform:`translate(calc(-50% + ${dx*.4}px), calc(-50% + ${dy*.4 - 110}px)) scale(${(1 + k)/2}) rotate(-12deg)`, offset:.45},
+      {transform:`translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(${k}) rotate(4deg)`}
+    ], {duration:900, easing:"cubic-bezier(.5,0,.3,1)", fill:"forwards"});
+    a.onfinish = () => { el.remove(); done(); };
+  }, 1250);
+}
+function readSheet(c){
+  let body;
+  if (c.t === "bilet") body = `<div class="ticket reveal"><div class="no"><span>2027 KEHANETİ</span><span>No ${esc(c.no)}</span></div><div class="txt">2027'de ${esc(c.m)}</div><div style="font-size:14px">— ${esc(c.s)}</div></div>`;
+  else if (c.t === "nazar") body = `<div class="post reveal"><div class="art" style="background:#DCE6F2"><svg viewBox="0 0 60 60">${nazar(30, 30, 26)}</svg></div><div class="txt">${esc(c.m)}<span class="sig">— ${esc(c.s)}</span></div></div>`;
+  else { const d = design(c.d); body = `<div class="post reveal"><div class="art" style="background:${d[2]}"><svg viewBox="0 0 60 60">${ICONS[d[0]](d[2])}</svg></div><div class="txt">${esc(c.m)}<span class="sig">— ${esc(c.s)}</span></div></div>`; }
+  openSheet(c.t === "bilet" ? "Kehanet bileti" : c.t === "nazar" ? "Nazar boncuğu" : "Kartpostal", `${esc(c.s)} astı`, body, "");
+}
+async function tapCard(id){
+  const T = db.trees[S.code]; let c = T && T.cards.find(x => x.id === id);
+  if (!c) { if (S.view === "home") toast("Bu bir örnek. Kendi ağacını oluştur!"); return; }
+  if (S.role !== "owner") { toast(db.left[id] ? "Senin hediyen · 26 Aralık'ta açılacak." : "Mühürlü. Yalnızca ağacın sahibi okuyabilir."); return; }
+  if (!isOpen(T)) { toast(`${c.s || "Biri"} astı · 26 Aralık'ta açılacak`); return; }
+  if (!c.m && REMOTE && !T.demo) { if (!(await openTree(T.code))) return; c = db.trees[T.code].cards.find(x => x.id === id); if (!c || !c.m) { toast("Mesaj yüklenemedi, tekrar dene."); return; } }
+  readSheet(c);
+}
+function helpSheet(){
+  const Q = [
+    ["Çam Sakızı nedir?","<p>Arkadaşlarının ve ailenin içine mesaj yazıp dallarına astığı bir yılbaşı ağacı. Adı “çam sakızı çoban armağanı” deyiminden geliyor: küçük ama içten bir hediye. Kartlar 26 Aralık'ta açılır.</p>"],
+    ["Bana nasıl kart asarlar?","<ol><li>“Ağacımı paylaş”a dokun.</li><li>Linki WhatsApp'tan ya da istediğin yerden gönder.</li><li>İstersen linki Instagram hikâyene ekle.</li></ol><p>Linki açan herkes ağacına kart asabilir.</p>"],
+    ["Mesajları kim okuyabilir?","<p>Yalnızca ağacın sahibi, 26 Aralık'tan itibaren. Ziyaretçiler mühürlü kartları görür ama kimin astığını ya da ne yazdığını göremez.</p>"],
+    ["Kartlar ne zaman açılır?","<p>26 Aralık gece yarısı, ağacı oluşturanın saatine göre. O zamana kadar kaç kart olduğunu ve kimlerin astığını görürsün, ama açamazsın.</p>"],
+    ["Nazar boncuğu ve kehanet bileti ne?","<p>Kartpostal yerine dilek yazılı bir nazar boncuğu ya da “2027'de…” diye başlayan bir tahmin bileti asabilirsin. Biletler 26 Aralık'ta piyango bileti gibi açılır.</p>"],
+    ["Ağacıma nasıl geri dönerim?","<p>Ağacı oluşturduğun telefonda linkini aç, seni tanır. Başka bir telefonda ana sayfadaki “Kodunla aç”a dokun, ağaç kodunu ve erişim kodunu yaz.</p>"],
+    ["Erişim kodumu kaybettim","<p>Ağacını oluşturduğun telefon ve uygulamada aç, “Kodlarım”a dokun. Bulunca ekran görüntüsünü al: kod olmadan sahibi olarak girmenin başka yolu yok.</p>"],
+    ["Bir ağaca kaç kart asılabilir?","<p>Sınır epey yüksek. Ağaçta aynı anda 24 kart görünür ama hepsi sayılır ve 26 Aralık'ta hepsini açarsın.</p>"],
+    ["Astığım kartı silebilir miyim?","<p>Evet, astıktan sonraki 24 saat içinde. Aynı telefon ve tarayıcıdan ağacı aç, “Kartımı sil”e dokun.</p>"],
+    ["Ücretli mi? Hesap gerekiyor mu?","<p>Hayır. Ücretsiz ve hesap açmana gerek yok.</p>"],
+    ["Verilerim ne oluyor?","<p>Sadece ağaçtaki adı, kartların mesajını ve imzasını saklıyoruz; e-posta, telefon ya da konum istemiyoruz. Mesajları yalnızca ağacın sahibi, 26 Aralık'tan sonra okuyabilir. Ağaçlar ve içindeki tüm kartlar açılıştan 45 gün sonra kendiliğinden silinir.</p>"]
+  ];
+  openSheet("Nasıl çalışır", "En çok sorulanlar.", Q.map(([q, a], i) => `<details${i ? "" : " open"}><summary>${q}</summary>${a}</details>`).join(""), "");
+}
+
+/* ---------- olaylar ---------- */
+document.addEventListener("click", e => {
+  const cg = e.target.closest("[data-card]");
+  if (cg) { tapCard(cg.dataset.card); return; }
+  const r = e.target.closest("[data-r]");
+  if (r) {
+    r.parentElement.querySelectorAll("[data-r]").forEach(b => b.setAttribute("aria-checked", b === r));
+    const k = r.dataset.r, v = r.dataset.v;
+    if (k === "ltype") { L.t = v; syncLeave(); }
+    else if (k === "ldesign") L.d = v;
+    else { draft[k] = v; if (k === "glaze") $("#gn").textContent = r.dataset.n; preview(); }
+    return;
+  }
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  const act = a.dataset.act;
+  if (act === "home") { closeSheet(); S = {view:"home", code:null, role:"owner", forceOpen:false}; if (REMOTE) { try { history.replaceState(null, "", "/"); } catch (e) {} } render(); scrollTo(0, 0); }
+  else if (act === "demo") { S = {view:"tree", code:"ORNEK", role:"owner", forceOpen:false}; render(); scrollTo(0, 0); toast("Örnek ağaç: Zeynep'in 11 kartı var."); }
+  else if (act === "close") closeSheet();
+  else if (act === "help") helpSheet();
+  else if (act === "create") createSheet(false);
+  else if (act === "edit") createSheet(true);
+  else if (act === "make") makeTree();
+  else if (act === "saveEdit") { const nm = $("#nm").value.trim(); if (!nm) { toast("Adını yaz."); return; } const T = db.trees[S.code], cfg = Object.assign({}, draft);
+    API.update(T.code, db.owned[T.code], nm, cfg).then(() => { T.name = nm; T.cfg = cfg; save(); closeSheet(); toast("Kaydedildi."); }, fail); }
+  else if (act === "open") openSheetCode();
+  else if (act === "doOpen") doOpen();
+  else if (act === "codes") codesSheet(false);
+  else if (act === "share") shareSheet();
+  else if (act === "leave") leaveSheet();
+  else if (act === "hang") hang();
+  else if (act === "copy") { navigator.clipboard?.writeText(a.dataset.t).then(() => toast("Link kopyalandı."), () => toast("Kopyalanamadı, linki elle seç.")) ?? toast("Kopyalanamadı, linki elle seç."); }
+  else if (act === "del") { const T = db.trees[S.code], id = a.dataset.id;
+    API.del(T.code, id).then(() => { T.cards = T.cards.filter(c => c.id !== id); delete db.left[id]; save(); render(); toast("Kartın silindi."); }, () => toast("Kart silinemedi. 24 saat geçmiş olabilir.")); }
+  else if (act === "role" && testMode(db.trees[S.code])) { S.role = S.role === "owner" ? "visitor" : "owner"; render(); }
+  else if (act === "jump" && testMode(db.trees[S.code])) { S.forceOpen = !S.forceOpen; render(); if (S.forceOpen) toast("26 Aralık 00:00 — mühürler açıldı!"); }
+});
+document.addEventListener("input", e => { if (e.target.id === "msg") $("#mc").textContent = e.target.value.length; });
+setInterval(() => { const c = $("#cd"), T = db.trees[S.code]; if (!c) return; if (S.view === "tree" && T && Date.now() >= openAt(T) && !T.demo) { if (REMOTE) openTree(T.code); else render(); return; } c.textContent = "26 Aralık'a " + left(T); }, 30000);
+
+const h = window.claude?.hot;
+h?.snapshot?.(() => ({S}));
+const start = d => {
+  const m = location.pathname.match(/^\/([A-Za-z0-9]{6})\/?$/);
+  if (REMOTE && m) { render(); openTree(m[1], null, false).then(ok => { if (!ok) { try { history.replaceState(null, "", "/"); } catch (e) {} } }); return; }
+  if (d && d.S && (d.S.view === "home" || db.trees[d.S.code])) S = d.S; render();
+};
+h?.ready ? h.ready(start) : start(h?.data ?? {});
+}
+</script>
+</body>
+</html>
