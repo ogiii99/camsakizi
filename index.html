@@ -391,6 +391,7 @@ const Tree = (() => {
     ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.ellipse(ct.x, ct.y + .5, rx - .5, ry, 0, 0, Math.PI); ctx.stroke();
     for (const q of SPK) { const p = P(q.r*Math.sin(q.a), DT, q.r*Math.cos(q.a)); ctx.fillStyle = `rgba(110,120,110,${q.o})`; ctx.fillRect(p.x, p.y, q.s*p.k, q.s*p.k*.8); }
     ellipse(ct.x, ct.y, 1.15*sc, 1.15*sc*Math.sin(ph) + 6, .2, "rgba(50,65,55,.2)", "rgba(50,65,55,0)");
+    rimSnow();
   }
   /* kar yağışı */
   const FL = Array.from({length:110}, () => ({a:rnd()*TAU, r:.3 + Math.sqrt(rnd())*2.5, y:DT + rnd()*4.2, v:.18 + rnd()*.22, s:1.3 + rnd()*1.9, p:rnd()*TAU}));
@@ -401,6 +402,106 @@ const Tree = (() => {
     ctx.fillStyle = "rgba(150,168,190,.55)"; ctx.beginPath(); ctx.arc(p.x, p.y + .6, r + .7, 0, TAU); ctx.fill();
     ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, TAU); ctx.fill();
     ctx.globalAlpha = 1;
+  }
+  /* kaide süsleri: kar birikintisi, kar yığınları, hediye kutuları, kardan adam */
+  const RIM = Array.from({length:110}, (_, i) => ({a:i/110*TAU + rnd()*.03, s:.05 + rnd()*.05}));
+  const MOUNDS = [[.4,1.95,.55],[2.0,1.9,.5],[3.4,2.0,.6],[4.6,1.85,.5],[5.6,2.05,.45]].map(([a, r, s]) => ({a, r, s}));
+  const GIFTS = [
+    {a:.55, r:1.15, w:.42, d:.42, h:.36, yaw:.3,  c:"#9F3029", rb:"#E3C27A"},
+    {a:.95, r:1.55, w:.3,  d:.3,  h:.26, yaw:-.4, c:"#22304A", rb:"#F6F7F2"},
+    {a:.15, r:1.65, w:.34, d:.28, h:.42, yaw:.9,  c:"#493050", rb:"#E3C27A"},
+    {a:-.45, r:1.25, w:.38, d:.36, h:.3, yaw:-.2, c:"#5E7966", rb:"#9F3029"},
+    {a:3.3, r:1.3, w:.4, d:.4, h:.34, yaw:.5,    c:"#E3C27A", rb:"#9F3029"},
+    {a:2.6, r:1.6, w:.3, d:.3, h:.24, yaw:.1,    c:"#C18A8F", rb:"#F6F7F2"}
+  ];
+  const SNOWMAN = {a:-1.1, r:1.55};
+  const shadeHex = (h, f) => { const a = rgb(h).map(v => Math.max(0, Math.min(255, Math.round(v*f)))); return `rgb(${a.join()})`; };
+  function snowBlob(x, y, rx, ry){
+    const g = ctx.createLinearGradient(0, y - ry, 0, y + ry);
+    g.addColorStop(0, "#FFFFFF"); g.addColorStop(.6, "#F7F9FB"); g.addColorStop(1, "#E3E9EF");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, y, rx, Math.max(1, ry), 0, 0, TAU); ctx.fill();
+  }
+  function rimSnow(){
+    const ct = P(0, DT, 0), rx = (DR + .06)*sc*ct.k, ry = rx*Math.sin(ph);
+    ctx.fillStyle = "#F4F7FA"; ctx.beginPath(); ctx.ellipse(ct.x, ct.y + 1, rx, ry + 2, 0, 0, Math.PI); ctx.ellipse(ct.x, ct.y - .05*sc, rx, ry, 0, Math.PI, 0, true); ctx.fill();
+    for (const q of RIM) {
+      const p = P((DR + .02)*Math.sin(q.a), DT + .015, (DR + .02)*Math.cos(q.a)); if (p.z < -.6) continue;
+      const r1 = q.s*sc*p.k*1.6, r2 = q.s*sc*p.k*(.5 + Math.sin(ph)*.5);
+      snowBlob(p.x, p.y, r1, r2);
+    }
+  }
+  function mound(m){
+    const p = P(m.r*Math.sin(m.a), DT + .01, m.r*Math.cos(m.a)), rx = m.s*sc*p.k, ry = m.s*sc*p.k*Math.sin(ph) + m.s*.16*sc;
+    const sh = ctx.createRadialGradient(p.x, p.y + ry*.15, rx*.2, p.x, p.y + ry*.15, rx*1.1);
+    sh.addColorStop(0, "rgba(150,166,186,.28)"); sh.addColorStop(1, "rgba(150,166,186,0)");
+    ctx.fillStyle = sh; ctx.beginPath(); ctx.ellipse(p.x, p.y + ry*.15, rx*1.1, ry*1.05, 0, 0, TAU); ctx.fill();
+    snowBlob(p.x, p.y - ry*.25, rx*.92, ry*.8);
+  }
+  function gift(b){
+    const cx = b.r*Math.sin(b.a), cz = b.r*Math.cos(b.a), cy = Math.cos(b.yaw), sy = Math.sin(b.yaw);
+    const C = (dx, y, dz) => P(cx + dx*cy + dz*sy, y, cz - dx*sy + dz*cy);
+    const w = b.w/2, d = b.d/2, y0 = DT, y1 = DT + b.h;
+    const faces = [[[-w,-d],[w,-d]], [[w,-d],[w,d]], [[w,d],[-w,d]], [[-w,d],[-w,-d]]];
+    const ctr = C(0, y0, 0);
+    ctx.fillStyle = "rgba(40,50,45,.18)"; ctx.beginPath(); ctx.ellipse(ctr.x, ctr.y + 2, Math.max(b.w, b.d)*.75*sc*ctr.k, Math.max(b.w, b.d)*.75*sc*ctr.k*Math.sin(ph) + 3, 0, 0, TAU); ctx.fill();
+    faces.forEach(([A, B]) => {
+      const nx = (A[0] + B[0])/2, nz = (A[1] + B[1])/2, wx = nx*cy + nz*sy, wz = -nx*sy + nz*cy;
+      const vz = -wx*Math.sin(th) + wz*Math.cos(th), vx = wx*Math.cos(th) + wz*Math.sin(th);
+      if (vz <= 0) return;
+      const f = .78 - .3*Math.sign(vx)*Math.min(1, Math.abs(vx)/(Math.hypot(vx, vz) || 1));
+      const p = [C(A[0], y0, A[1]), C(B[0], y0, B[1]), C(B[0], y1, B[1]), C(A[0], y1, A[1])];
+      ctx.fillStyle = shadeHex(b.c, f); ctx.beginPath(); p.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)); ctx.closePath(); ctx.fill();
+      const L = (u, y) => C(A[0] + (B[0] - A[0])*u, y, A[1] + (B[1] - A[1])*u);
+      const r = [L(.43, y0), L(.57, y0), L(.57, y1), L(.43, y1)];
+      ctx.fillStyle = shadeHex(b.rb, f + .1); ctx.beginPath(); r.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)); ctx.closePath(); ctx.fill();
+      const l1 = L(0, y1 - b.h*.16), l2 = L(1, y1 - b.h*.16); ctx.strokeStyle = "rgba(0,0,0,.14)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(l1.x, l1.y); ctx.lineTo(l2.x, l2.y); ctx.stroke();
+    });
+    const T = [C(-w, y1, -d), C(w, y1, -d), C(w, y1, d), C(-w, y1, d)];
+    ctx.fillStyle = shadeHex(b.c, 1.12); ctx.beginPath(); T.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = shadeHex(b.rb, 1.05);
+    [[[-w*.14,-d],[w*.14,-d],[w*.14,d],[-w*.14,d]], [[-w,-d*.14],[w,-d*.14],[w,d*.14],[-w,d*.14]]].forEach(band => {
+      ctx.beginPath(); band.forEach(([x, z], i) => { const q = C(x, y1 + .001, z); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }); ctx.closePath(); ctx.fill();
+    });
+    const tp = C(0, y1, 0), bs = .075*sc*tp.k;
+    ctx.fillStyle = shadeHex(b.rb, .95);
+    ctx.beginPath(); ctx.ellipse(tp.x - bs*.75, tp.y - bs*.45, bs*.85, bs*.5, -.5, 0, TAU); ctx.ellipse(tp.x + bs*.75, tp.y - bs*.45, bs*.85, bs*.5, .5, 0, TAU); ctx.fill();
+    ctx.fillStyle = shadeHex(b.rb, .8); ctx.beginPath(); ctx.arc(tp.x, tp.y - bs*.35, bs*.32, 0, TAU); ctx.fill();
+  }
+  function ball(p, r){
+    const g = ctx.createRadialGradient(p.x - r*.35, p.y - r*.4, r*.1, p.x, p.y, r);
+    g.addColorStop(0, "#FFFFFF"); g.addColorStop(.65, "#F1F4F7"); g.addColorStop(1, "#CDD6DF");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, TAU); ctx.fill();
+  }
+  function snowman(){
+    const {a, r} = SNOWMAN, bx = r*Math.sin(a), bz = r*Math.cos(a);
+    const S = [[.21, .2], [.155, .5], [.115, .73]];
+    const on = (k, da, dy, out) => { const [R, y] = S[k], q = a + da, rr = R*(out || 1); return P(bx + rr*Math.sin(q)*Math.cos(dy), DT + y + R*Math.sin(dy), bz + rr*Math.cos(q)*Math.cos(dy)); };
+    const vis = da => Math.cos(a + da + th);
+    const base = P(bx, DT, bz);
+    ctx.fillStyle = "rgba(40,50,45,.18)"; ctx.beginPath(); ctx.ellipse(base.x, base.y + 2, .26*sc*base.k, .26*sc*base.k*Math.sin(ph) + 3, 0, 0, TAU); ctx.fill();
+    const arm = s => { const a0 = on(1, s*Math.PI/2, .25, 1), a1 = on(1, s*Math.PI/2, .9, 2.7); ctx.strokeStyle = "#5A3E2B"; ctx.lineWidth = 2.2*base.k; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(a0.x, a0.y); ctx.lineTo(a1.x, a1.y); ctx.stroke(); const f = on(1, s*Math.PI/2, 1.1, 2.3); ctx.beginPath(); ctx.moveTo((a0.x + a1.x*2)/3, (a0.y + a1.y*2)/3); ctx.lineTo(f.x, f.y); ctx.stroke(); };
+    const armsBehind = [-1, 1].filter(s => vis(s*Math.PI/2) < 0), armsFront = [-1, 1].filter(s => vis(s*Math.PI/2) >= 0);
+    armsBehind.forEach(arm);
+    const nose = () => { const n0 = on(2, 0, .05, 1), n1 = on(2, 0, .02, 2.1), n2 = on(2, .25, .05, 1); ctx.fillStyle = "#E07A2E"; ctx.beginPath(); ctx.moveTo(n0.x, n0.y - 2*base.k); ctx.lineTo(n1.x, n1.y); ctx.lineTo(n0.x, n0.y + 2*base.k); ctx.closePath(); ctx.fill(); };
+    if (vis(0) < 0) nose();
+    S.forEach(([R, y], k) => { const c = P(bx, DT + y, bz); ball(c, R*sc*c.k); });
+    const dot = (k, da, dy, col, rr) => { if (vis(da) < .15) return; const q = on(k, da, dy); ctx.globalAlpha = Math.min(1, vis(da)*2); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(q.x, q.y, rr*base.k, 0, TAU); ctx.fill(); ctx.globalAlpha = 1; };
+    dot(1, 0, .35, "#262521", 2.2); dot(1, 0, -.05, "#262521", 2.2); dot(0, 0, .3, "#262521", 2.4);
+    dot(2, -.38, .3, "#262521", 2); dot(2, .38, .3, "#262521", 2);
+    for (let i = -2; i <= 2; i++) dot(2, i*.22, -.45, "#262521", 1.2);
+    const nk = P(bx, DT + .63, bz), nr = .13*sc*nk.k;
+    ctx.fillStyle = "#9F3029"; ctx.beginPath(); ctx.ellipse(nk.x, nk.y, nr, nr*.38 + 2, 0, 0, TAU); ctx.fill();
+    const tail = on(1, -.9, .55, 1.05); ctx.beginPath(); ctx.moveTo(tail.x - 4*nk.k, nk.y); ctx.lineTo(tail.x + 4*nk.k, nk.y); ctx.lineTo(tail.x + 3*nk.k, tail.y + .16*sc*nk.k); ctx.lineTo(tail.x - 5*nk.k, tail.y + .15*sc*nk.k); ctx.closePath(); ctx.fill();
+    if (vis(0) >= 0) nose();
+    armsFront.forEach(arm);
+    const hb = P(bx, DT + .83, bz), hw = .1*sc*hb.k, hh = .14*sc*hb.k;
+    ctx.fillStyle = "#262521"; ctx.beginPath(); ctx.ellipse(hb.x, hb.y, hw*1.55, hw*.45, 0, 0, TAU); ctx.fill();
+    ctx.fillRect(hb.x - hw, hb.y - hh, hw*2, hh); ctx.beginPath(); ctx.ellipse(hb.x, hb.y - hh, hw, hw*.3, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = "#9F3029"; ctx.fillRect(hb.x - hw, hb.y - hh*.38, hw*2, hh*.22);
+  }
+  function trunkSnow(){
+    const c = P(0, DT, 0), rx = .42*sc*c.k, ry = rx*Math.sin(ph) + .07*sc;
+    snowBlob(c.x, c.y - ry*.25, rx, ry);
   }
   const LC = {sicak:["#FFD27A","#FFE3A3"], renkli:["#FF6B6B","#FFD166","#6EE7B7","#7DD3FC","#C4B5FD"]};
   function light(p, i, t){
@@ -499,6 +600,9 @@ const Tree = (() => {
     }
     if (cfg.baubles !== "yok") BAU.forEach((b, i) => { const p = onSurf(b.r, b.a, b.y); it.push({z:p.z, d:() => bauble(p, i)}); });
     cards.forEach(o => { const z = o.r*Math.cos(o.a + th) + .05; it.push({z, d:() => card(o, t, now)}); });
+    MOUNDS.forEach(m => it.push({z:m.r*Math.cos(m.a + th) - .3, d:() => mound(m)}));
+    GIFTS.forEach(b => it.push({z:b.r*Math.cos(b.a + th), d:() => gift(b)}));
+    it.push({z:SNOWMAN.r*Math.cos(SNOWMAN.a + th), d:snowman});
     it.sort((a, b) => a.z - b.z);
     pedestal();
     it.filter(o => o.z < 0).forEach(o => o.d());
@@ -508,6 +612,7 @@ const Tree = (() => {
     ctx.strokeStyle = "rgba(40,25,15,.35)"; ctx.lineWidth = 1.2;
     for (let k = 0; k < 7; k++) { const a = k*.9 + th, sn = Math.sin(a); if (Math.cos(a) < 0) continue; const x0 = tb.x + sn*tw*.85, x1 = tt.x + sn*tw*.68; ctx.beginPath(); ctx.moveTo(x0, tb.y - 2); ctx.bezierCurveTo(x0 + 2, (tb.y*2 + tt.y)/3, x1 - 2, (tb.y + tt.y*2)/3, x1, tt.y + 4); ctx.stroke(); }
     ctx.fillStyle = "rgba(40,30,20,.35)"; ctx.beginPath(); ctx.ellipse(tb.x, tb.y, tw*1.15, tw*1.15*Math.sin(ph) + 1.5, 0, 0, TAU); ctx.fill();
+    trunkSnow();
     TT.forEach((T, i) => {
       if (i) { const q = P(0, T[0] - .03, 0); ellipse(q.x, q.y, T[2]*1.15*sc*q.k, T[2]*sc*q.k*Math.sin(ph) + T[2]*.2*sc, .35, "rgba(0,0,0,.45)"); }
       tier(i);
