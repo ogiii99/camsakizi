@@ -439,6 +439,15 @@ const Tree = (() => {
     }
     if (p.z > 0 && f > .3) hits.push({id:c.id || "", x0:p.x - w*fx/2 - 8, x1:p.x + w*fx/2 + 8, y0:p.y + off - 4, y1:p.y + off + str + h + 8});
   }
+  const CRES = {};
+  function crescent(fr){
+    if (CRES[fr]) return CRES[fr];
+    const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d");
+    const g = x.createLinearGradient(10, 10, 118, 118); g.addColorStop(0, fr ? "#F6E2A6" : "#D9B964"); g.addColorStop(1, fr ? "#C9A14E" : "#9C7A35");
+    x.fillStyle = g; x.beginPath(); x.arc(64, 64, 58, 0, Math.PI*2); x.fill();
+    x.globalCompositeOperation = "destination-out"; x.beginPath(); x.arc(88, 52, 48, 0, Math.PI*2); x.fill();
+    return CRES[fr] = c;
+  }
   function topper(t){
     const p = P(0, 3.52, 0), f = Math.cos(th), s = .2*sc*p.k, k = cfg.topper;
     if (cfg.lights !== "yok") ellipse(p.x, p.y - s*.7, s*2.2, s*2.2, 0, "rgba(255,224,150,.45)", "rgba(255,224,150,0)");
@@ -448,7 +457,8 @@ const Tree = (() => {
     if (k === "yildiz") { ctx.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? s*.45 : s, an = -Math.PI/2 + i*Math.PI/5; ctx.lineTo(r*Math.cos(an), r*Math.sin(an)); } ctx.closePath(); ctx.fill(); }
     else if (k === "elmas") { ctx.beginPath(); ctx.moveTo(0, -s*1.15); ctx.lineTo(s*.68, 0); ctx.lineTo(0, s*1.15); ctx.lineTo(-s*.68, 0); ctx.closePath(); ctx.fill(); ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.beginPath(); ctx.moveTo(0, -s*1.15); ctx.lineTo(-s*.68, 0); ctx.lineTo(0, 0); ctx.closePath(); ctx.fill(); }
     else if (k === "cicek") { for (let i = 0; i < 5; i++) { const an = -Math.PI/2 + i*TAU/5; ctx.beginPath(); ctx.arc(Math.cos(an)*s*.52, Math.sin(an)*s*.52, s*.42, 0, TAU); ctx.fill(); } ctx.fillStyle = "#9F3029"; ctx.beginPath(); ctx.arc(0, 0, s*.3, 0, TAU); ctx.fill(); }
-    else { ctx.scale(s/20, s/20); ctx.fill(new Path2D(k === "kalp" ? "M0 18C-30 0-20-24 0-12C20-24 30 0 0 18Z" : "M6-19A19 19 0 1 0 6 19A15 15 0 1 1 6-19Z")); }
+    else if (k === "hilal") ctx.drawImage(crescent(f >= 0), -s*1.05, -s*1.05, s*2.1, s*2.1);
+    else { ctx.scale(s/20, s/20); ctx.fill(new Path2D("M0 18C-30 0-20-24 0-12C20-24 30 0 0 18Z")); }
     ctx.restore();
   }
   function draw(now){
