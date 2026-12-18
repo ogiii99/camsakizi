@@ -5,6 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Çam Sakızı</title>
 <meta name="claude:search" content="Çam Sakızı, arkadaşlarının dallarına mesajlı kartpostal, nazar boncuğu ya da 2027 kehanet bileti astığı sanal bir yılbaşı ağacı. Ağacını renk, tepe süsü, ışık ve süslerle oluşturup linkini paylaşırsın; mühürlü kartlar 26 Aralık gece yarısı açılır. Sade yeşil-gri tonlarda, serif başlıklı, mobil öncelikli bir yılbaşı mesaj ağacı uygulaması.">
+<meta name="description" content="Arkadaşların ağacına mesajlı kartpostal, nazar boncuğu ya da kehanet bileti asar; mühürler 26 Aralık'ta açılır.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Çam Sakızı">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Çam Sakızı · Ağacını arkadaşların süslesin">
+<meta property="og:description" content="Arkadaşların ağacına mesajlı kartpostal, nazar boncuğu ya da kehanet bileti asar; mühürler 26 Aralık'ta açılır.">
+<meta property="og:url" content="https://camsakizi-indol.vercel.app/">
+<meta property="og:image" content="https://camsakizi-indol.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kar kaidesi üstünde süslü bir çam ağacı ve 'Ağacını arkadaşların süslesin.' yazısı">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://camsakizi-indol.vercel.app/og.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta name="theme-color" content="#F8F6F0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -823,7 +839,10 @@ const h = window.claude?.hot;
 h?.snapshot?.(() => ({S}));
 const start = d => {
   const m = location.pathname.match(/^\/([A-Za-z0-9]{6})\/?$/);
-  if (REMOTE && m) { render(); openTree(m[1], null, false).then(ok => { if (!ok) { try { history.replaceState(null, "", "/"); } catch (e) {} } }); return; }
+  if (REMOTE && m) {
+    app.innerHTML = `<div class="hero"><h1>&nbsp;</h1><p>Ağaç yükleniyor…</p></div><div class="stage" id="stage"></div>`;
+    Tree.mount($("#stage"), DEF, []);
+    openTree(m[1], null, false).then(ok => { if (!ok) { try { history.replaceState(null, "", "/"); } catch (e) {} render(); } }); return; }
   if (d && d.S && (d.S.view === "home" || db.trees[d.S.code])) S = d.S; render();
 };
 h?.ready ? h.ready(start) : start(h?.data ?? {});
