@@ -44,12 +44,16 @@ button{cursor:pointer}
 .logo{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;font-size:30px;text-decoration:none;color:var(--ink);background:none;border:0;padding:0}
 .ico{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;border-radius:50%}
 .ico:hover{background:var(--chip)}
+.tr-r{display:flex;align-items:center;gap:4px}
+.lng{border:0;background:none;min-width:44px;height:44px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.04em;color:var(--ink)}
+.lng:hover{background:var(--chip)}
 </style>
 <header class="top">
   <button class="logo" data-act="home" aria-label="Çam Sakızı, ana sayfa">Çam Sakızı</button>
-  <button class="ico" data-act="help" aria-label="Nasıl çalışır">
+  <div class="tr-r"><button class="lng" data-act="lang" id="lngBtn" aria-label="English">EN</button>
+  <button class="ico" data-act="help" aria-label="Nasıl çalışır" id="helpBtn">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6"/><circle cx="12" cy="16.9" r=".6" fill="currentColor"/></svg>
-  </button>
+  </button></div>
 </header>
 
 <style>
@@ -166,11 +170,31 @@ details ol{padding-left:20px}
 <script>
 {
 const P = "#F6F7F2";
-const GLAZES = [["Çam","#1F3B2F"],["Adaçayı","#5E7966"],["Mürekkep","#22304A"],["Mühür kırmızısı","#6D2620"],["Fildişi","#D8D1BF"],["Mürdüm","#493050"],["Gül","#C18A8F"],["Petrol","#3D7A7F"],["Lavanta","#9890B9"],["Zümrüt","#24664A"],["Kar","#E4E8E7"],["Şampanya","#B49A69"],["Buz","#9ABAC9"],["Kömür","#262521"],["Gümüş","#A4A9AD"]];
-const TOPPERS = [["yildiz","Yıldız"],["elmas","Elmas"],["kalp","Kalp"],["hilal","Hilal"],["cicek","Çiçek"]];
-const LIGHTS = [["sicak","Sıcak"],["renkli","Renkli"],["yok","Işıksız"]];
-const BAUBLES = [["cam","Cam"],["vintage","Vintage"],["seramik","Seramik"],["yok","Süssüz"]];
-const TYPES = [["kart","Kartpostal","Dala iple asılır, kırmızı mumla mühürlenir"],["nazar","Nazar boncuğu","İçine bir dilek yaz, ağacı nazardan korusun"],["bilet","Kehanet bileti","“2027'de…” diye başlayan bir tahmin yaz"]];
+
+let LANG = "tr";
+try { LANG = localStorage.getItem("camsakizi-lang") || ((navigator.language || "tr").toLowerCase().startsWith("tr") ? "tr" : "en"); } catch (e) {}
+const EN = {"Ağacını arkadaşların süslesin.": "Let your friends decorate your tree.", "Arkadaşların kart asar, 26 Aralık'ta açarsın.": "Friends hang cards, you open them on Dec 26.", "Sürükle, döndür": "Drag to spin", "Ağacımı oluştur": "Make my tree", "Ağacın var mı? ": "Have a tree? ", "Kodunla aç": "Open with code", "Prototip · veriler yalnızca bu cihazda saklanır": "Prototype · data stays on this device", "Mühürler açıldı. Okumak için karta dokun.": "Seals are open. Tap a card to read it.", "Kimin astığını görürsün, mesajlar 26 Aralık'ta açılır.": "You see who hung cards; messages open Dec 26.", "Mühürler açıldı, artık kart asılamıyor.": "Seals are open, no more cards can be hung.", "Kartını as, 26 Aralık'ta yalnızca sahibi okur.": "Hang a card; only the owner reads it on Dec 26.", "Mühürler açık": "Seals open", "Henüz kart yok. Linkini paylaş, dallar dolsun.": "No cards yet. Share your link to fill the branches.", "Henüz kart yok. İlk kartı sen as!": "No cards yet. Hang the first one!", "Ağacımı paylaş": "Share my tree", "Kodlarım": "My codes", "Ağacı düzenle": "Edit tree", "Bir çam sakızı bırak": "Leave a card", "Kartımı sil": "Delete my card", "Sen de ": "Make ", "ağacını oluştur": "your own tree", "Prototip:": "Prototype:", "Ziyaretçi gözüyle bak": "View as visitor", "Sahip gözüyle bak": "View as owner", "Bugüne dön": "Back to today", "26 Aralık'a atla": "Jump to Dec 26", "Ağacını düzenle": "Edit your tree", "Ağacını oluştur": "Make your tree", "Görünüşünü seç. İstediğin zaman değiştirebilirsin.": "Pick its look. You can change it any time.", "Adın": "Your name", "Ayşe": "Lucy", "Renk": "Color", "Tepe süsü": "Topper", "Işıklar": "Lights", "Süsler": "Baubles", "Kaydet": "Save", "Ücretsiz, hesap açmana gerek yok.": "Free, no account needed.", "Önce adını yaz.": "Write your name first.", "Oluşturuluyor…": "Creating…", "Adını yaz.": "Write your name.", "Ağacın hazır": "Your tree is ready", "Kodların": "Your codes", "Bu iki kodu sakla. Başka telefondan ağacına bunlarla girersin.": "Keep these two codes. They open your tree on another phone.", "Başka telefondan ağacına bu kodlarla girersin.": "Use these codes to open your tree on another phone.", "Ağaç kodu": "Tree code", "Erişim kodu": "Access code", "Ekran görüntüsünü al ya da kendine mesaj at. Erişim kodu olmadan ağacına sahibi olarak giremezsin.": "Take a screenshot or text it to yourself. Without the access code you can't get in as the owner.", "Tamam": "OK", "Ağacını paylaş": "Share your tree", "Linki açan herkes ağacına kart asabilir.": "Anyone with the link can hang a card on your tree.", "Prototipte örnek bir adres gösteriliyor.": "The prototype shows a sample address.", "Linki kopyala": "Copy link", "Instagram bio'na ya da hikâyene ekle": "Add it to your Instagram bio or story", "WhatsApp'ta gönder": "Send on WhatsApp", "Hazır mesajla birlikte": "With a ready-made message", "Ağaç kodunu yaz. Sahibiysen erişim kodunu da ekle.": "Enter the tree code. If it's yours, add the access code too.", "(isteğe bağlı)": "(optional)", "Ağacı aç": "Open tree", "Ağaç kodu 6 karakter.": "The tree code has 6 characters.", "Ne asmak istersin?": "What would you like to hang?", "Kartpostal": "Postcard", "Mesajın": "Your message", "İmzan": "Signed by", "Mehmet": "Sam", "Mühürle ve as": "Seal and hang", "Astıktan sonra 24 saat içinde silebilirsin.": "You can delete it within 24 hours.", "Kehanetin (2027'de…)": "Your prophecy (In 2027…)", "Dileğin": "Your wish", "...nihayet ehliyetini alacaksın.": "…you'll finally get your driver's license.", "Yeni yıl sana sağlık, huzur ve bol kahkaha getirsin.": "May the new year bring you health, peace and lots of laughter.", "Yeni yılda seninle daha çok vapur yolculuğu...": "More ferry rides together in the new year...", "Birkaç kelime yaz.": "Write a few words.", "İmzanı ekle.": "Add your name.", "Asılıyor…": "Hanging…", "Asıldı! Senin hediyen artık ağaçta.": "Hung! Your gift is on the tree.", "Dilek boncuğa işleniyor": "Weaving your wish into the bead", "Mumla mühürleniyor": "Sealing with wax", "Kehanet bileti": "Prophecy ticket", "Nazar boncuğu": "Evil eye bead", "2027 KEHANETİ": "2027 PROPHECY", "Kendi ağacını oluştur, arkadaşların kart assın!": "Make your own tree and let friends hang cards!", "Senin hediyen · 26 Aralık'ta açılacak.": "Your gift · opens Dec 26.", "Mühürlü. Yalnızca ağacın sahibi okuyabilir.": "Sealed. Only the tree's owner can read it.", "Mesaj yüklenemedi, tekrar dene.": "Couldn't load the message, try again.", "Nasıl çalışır": "How it works", "En çok sorulanlar.": "Most asked questions.", "Kaydedildi.": "Saved.", "Link kopyalandı.": "Link copied.", "Kopyalanamadı, linki elle seç.": "Couldn't copy, select the link by hand.", "Kartın silindi.": "Your card was deleted.", "Kart silinemedi. 24 saat geçmiş olabilir.": "Couldn't delete. It may be past 24 hours.", "26 Aralık 00:00 — mühürler açıldı!": "Dec 26, 00:00 — the seals are open!", "Ağaç yükleniyor…": "Loading tree…", "Bağlantı sorunu oldu, tekrar dene.": "Connection problem, try again.", "Döndürülebilen 3D yılbaşı ağacı. Sürükleyerek ya da ok tuşlarıyla çevir.": "Spinnable 3D Christmas tree. Drag or use the arrow keys to turn it.", "Kapat": "Close", "Senin hediyen": "Your gift", "Adını yaz (en çok 24 harf).": "Write your name (max 24 letters).", "Erişim kodu tutmuyor.": "That access code doesn't match.", "Bu kodla bir ağaç bulamadık.": "We couldn't find a tree with that code.", "Bu ağacın mühürleri açıldı, artık kart asılamıyor.": "This tree's seals are open, no more cards can be hung.", "Bu ağaç doldu.": "This tree is full.", "Çok hızlı gidiyorsun, bir dakika sonra tekrar dene.": "Slow down a little, try again in a minute.", "Mesajında uygunsuz bir ifade var, lütfen düzelt.": "Your message has an inappropriate word, please change it.", "Bir tür seç.": "Pick a type.", "Çam Sakızı, ana sayfa": "Çam Sakızı, home"};
+const L = s => LANG === "en" ? (EN[s] ?? s) : s;
+const nm = row => LANG === "en" ? row[row.length - 1] : row[1];
+const LX = {
+  title: n => LANG === "en" ? `${esc(n)}'s tree` : `${esc(gen(n))} ağacı`,
+  leaveSub: n => LANG === "en" ? `Hang it on ${esc(n)}'s tree. It stays sealed until Dec 26.` : `${esc(gen(n))} ağacına as. 26 Aralık'a kadar mühürlü kalır.`,
+  count: n => LANG === "en" ? `${n} ${n === 1 ? "card" : "cards"} hung` : `${n} çam sakızı asılı`,
+  until: s => LANG === "en" ? `${s} until Dec 26` : `26 Aralık'a ${s}`,
+  more: k => LANG === "en" ? `+${k} more` : `+${k} kart daha`,
+  hrs: h => LANG === "en" ? `${h} h left` : `${h} saat kaldı`,
+  by: s => LANG === "en" ? `From ${s}` : `${s} astı`,
+  sealedBy: s => LANG === "en" ? `From ${s || "someone"} · opens Dec 26` : `${s || "Biri"} astı · 26 Aralık'ta açılacak`,
+  share: u => LANG === "en" ? `Hang a card on my tree, I'll open them on Dec 26: ${u}` : `Ağacıma bir çam sakızı as, 26 Aralık'ta açacağım: ${u}`,
+  in27: m => LANG === "en" ? `In 2027, ${m}` : `2027'de ${m}`,
+  left: (d, h, mi) => LANG === "en" ? (d ? `${d} d ${h} h` : `${h} h ${mi} min`) : (d ? `${d} gün ${h} saat` : `${h} saat ${mi} dk`)
+};
+const GLAZES = [["Çam","#1F3B2F","Pine"],["Adaçayı","#5E7966","Sage"],["Mürekkep","#22304A","Ink"],["Mühür kırmızısı","#6D2620","Sealing red"],["Fildişi","#D8D1BF","Ivory"],["Mürdüm","#493050","Plum"],["Gül","#C18A8F","Rose"],["Petrol","#3D7A7F","Teal"],["Lavanta","#9890B9","Lavender"],["Zümrüt","#24664A","Emerald"],["Kar","#E4E8E7","Snow"],["Şampanya","#B49A69","Champagne"],["Buz","#9ABAC9","Ice"],["Kömür","#262521","Charcoal"],["Gümüş","#A4A9AD","Silver"]];
+const gName = g => LANG === "en" ? g[2] : g[0];
+const TOPPERS = [["yildiz","Yıldız","Star"],["elmas","Elmas","Diamond"],["kalp","Kalp","Heart"],["hilal","Hilal","Crescent"],["cicek","Çiçek","Flower"]];
+const LIGHTS = [["sicak","Sıcak","Warm"],["renkli","Renkli","Colorful"],["yok","Işıksız","None"]];
+const BAUBLES = [["cam","Cam","Glass"],["vintage","Vintage","Vintage"],["seramik","Seramik","Ceramic"],["yok","Süssüz","None"]];
+const TYPES = [["kart","Kartpostal","Dala iple asılır, kırmızı mumla mühürlenir","Postcard","Hangs on a string, sealed with red wax"],["nazar","Nazar boncuğu","İçine bir dilek yaz, ağacı nazardan korusun","Evil eye bead","Write a wish inside, it guards the tree"],["bilet","Kehanet bileti","“2027'de…” diye başlayan bir tahmin yaz","Prophecy ticket","Write a prediction starting with “In 2027…”"]];
 const ICONS = {
   galata: b => `<path d="M8 52h44" stroke="${P}" stroke-width="2"/><rect x="24" y="24" width="12" height="28" fill="${P}"/><path d="M21 25 30 8l9 17z" fill="${P}"/><rect x="22" y="23" width="16" height="3" fill="${P}"/><rect x="28" y="30" width="4" height="6" rx="2" fill="${b}"/><rect x="28" y="40" width="4" height="6" rx="2" fill="${b}"/><g fill="${P}"><circle cx="12" cy="14" r="1.4"/><circle cx="48" cy="10" r="1.4"/><circle cx="46" cy="30" r="1.2"/><circle cx="14" cy="34" r="1.2"/><circle cx="52" cy="44" r="1"/></g>`,
   vapur: b => `<path d="M6 48q6-4 12 0t12 0 12 0 12 0" stroke="${P}" fill="none" stroke-width="2"/><path d="M10 36h40l-6 8H16z" fill="${P}"/><rect x="18" y="28" width="24" height="8" fill="${P}"/><rect x="27" y="19" width="6" height="9" fill="${P}"/><circle cx="23" cy="32" r="1.6" fill="${b}"/><circle cx="30" cy="32" r="1.6" fill="${b}"/><circle cx="37" cy="32" r="1.6" fill="${b}"/><path d="M40 12q3-3 6 0q3-3 6 0" stroke="${P}" fill="none" stroke-width="1.8"/>`,
@@ -178,7 +202,7 @@ const ICONS = {
   kestane: b => `<path d="M30 20c12 2 17 15 11 25-5 7-17 7-22 0-6-10-1-23 11-25z" fill="${P}"/><path d="M20 42c6 4 14 4 20 0" stroke="${b}" stroke-width="2" fill="none"/><path d="M24 15q-3-4 0-8M30 15q-3-4 0-8M36 15q-3-4 0-8" stroke="${P}" stroke-width="1.8" fill="none"/>`,
   kar: b => `<g stroke="${P}" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M30 10v40M13 20l34 20M13 40l34-20"/><path d="M26 14l4 4 4-4M26 46l4-4 4 4"/></g>`
 };
-const DESIGNS = [["galata","Karlı Galata","#22304A"],["vapur","Vapur ve martı","#3D7A7F"],["kedi","Sokak kedisi","#C18A8F"],["kestane","Kestane kebap","#6D2620"],["kar","Kar tanesi","#5E7966"]];
+const DESIGNS = [["galata","Karlı Galata","#22304A","Snowy Galata"],["vapur","Vapur ve martı","#3D7A7F","Ferry and gull"],["kedi","Sokak kedisi","#C18A8F","Street cat"],["kestane","Kestane kebap","#6D2620","Roasted chestnuts"],["kar","Kar tanesi","#5E7966","Snowflake"]];
 const design = k => DESIGNS.find(d => d[0] === k) || DESIGNS[0];
 const SAMPLE = [{t:"kart",d:"galata"},{t:"nazar"},{t:"kart",d:"kedi"},{t:"bilet"},{t:"kart",d:"vapur"},{t:"kart",d:"kestane"},{t:"nazar"},{t:"kart",d:"kar"},{t:"bilet"}];
 const SLOTS = [[200,146],[170,208],[232,216],[138,286],[200,296],[262,280],[112,366],[170,376],[232,368],[290,358],[84,416],[150,420],[255,420],[318,410]];
@@ -209,13 +233,14 @@ let newId = null, draft = null, busy = false;
 
 const openAt = T => (T && T.openAt) || target();
 const isOpen = T => (T && T.demo) || !REMOTE ? S.forceOpen || Date.now() >= openAt(T) : !!(T && (T.open || Date.now() >= openAt(T)));
-const left = T => { let m = Math.max(0, openAt(T) - Date.now()) / 60000; const d = Math.floor(m/1440), h = Math.floor(m%1440/60), mi = Math.floor(m%60); return d ? `${d} gün ${h} saat` : `${h} saat ${mi} dk`; };
+const left = T => { let m = Math.max(0, openAt(T) - Date.now()) / 60000; const d = Math.floor(m/1440), h = Math.floor(m%1440/60), mi = Math.floor(m%60); return LX.left(d, h, mi); };
 const testMode = T => !REMOTE || (T && T.demo);
 const shareBase = () => "https://camsakizim.vercel.app/";
 
 /* ---------- veri katmanı: Supabase ya da (prototipte) bu cihaz ---------- */
 const ERR = {isim:"Adını yaz (en çok 24 harf).", erisim:"Erişim kodu tutmuyor.", yok:"Bu kodla bir ağaç bulamadık.", kapandi:"Bu ağacın mühürleri açıldı, artık kart asılamıyor.", dolu:"Bu ağaç doldu.", yavas:"Çok hızlı gidiyorsun, bir dakika sonra tekrar dene.", uygunsuz:"Mesajında uygunsuz bir ifade var, lütfen düzelt.", tur:"Bir tür seç."};
-const fail = e => toast(ERR[e && e.message] || "Bağlantı sorunu oldu, tekrar dene.");
+const errMsg = k => ERR[k] ? L(ERR[k]) : null;
+const fail = e => toast(errMsg(e && e.message) || L("Bağlantı sorunu oldu, tekrar dene."));
 async function rpc(fn, args){
   const hd = {"Content-Type":"application/json", apikey:SUPABASE_KEY};
   if (SUPABASE_KEY.startsWith("eyJ")) hd.Authorization = "Bearer " + SUPABASE_KEY;
@@ -265,12 +290,12 @@ function cardGlyph(c, x, y, i){
   else if (c.t === "bilet") body = `<line x1="0" y1="-8" x2="0" y2="0" stroke="#B49A69" stroke-width="1"/><rect x="-18" y="0" width="36" height="20" rx="2" fill="#EADFB8" stroke="#B49A69" stroke-width=".8"/><line x1="-9" y1="2" x2="-9" y2="18" stroke="#B49A69" stroke-dasharray="2 2"/><text x="4" y="13.5" font-size="7.5" font-weight="700" text-anchor="middle" fill="#6D2620" font-family="Manrope,sans-serif">2027</text>`;
   else { const d = design(c.d); body = `<line x1="0" y1="-8" x2="0" y2="0" stroke="#B49A69" stroke-width="1"/><rect x="-13" y="0" width="26" height="34" rx="2" fill="${d[2]}" stroke="${P}" stroke-width="1.6"/><g transform="translate(-9.5 3) scale(.32)">${ICONS[d[0]](d[2])}</g><circle cx="0" cy="28" r="4.6" fill="#9F3029"/><circle cx="0" cy="28" r="2.4" fill="none" stroke="#C9584F" stroke-width=".8"/>`; }
   const cls = "card" + (c.id && c.id === newId ? " drop" : "");
-  return `<g transform="translate(${x} ${y})"><circle cx="0" cy="-8" r="1.6" fill="#B49A69"/><g class="${cls}" data-card="${esc(c.id || "")}" style="animation-delay:${c.id === newId ? 0 : -(i*0.7)}s" role="button" aria-label="Asılı ${c.t === "nazar" ? "nazar boncuğu" : c.t === "bilet" ? "kehanet bileti" : "kartpostal"}">${body}</g></g>`;
+  return `<g transform="translate(${x} ${y})"><circle cx="0" cy="-8" r="1.6" fill="#B49A69"/><g class="${cls}" data-card="${esc(c.id || "")}" style="animation-delay:${c.id === newId ? 0 : -(i*0.7)}s" role="button" aria-label="${L(c.t === "nazar" ? "Nazar boncuğu" : c.t === "bilet" ? "Kehanet bileti" : "Kartpostal")}">${body}</g></g>`;
 }
 const SVGX = 'xmlns="http://www.w3.org/2000/svg"';
 function cardArt(c, seal){
   if (c.t === "nazar") return `<svg ${SVGX} width="200" height="200" viewBox="0 0 60 60">${nazar(30, 30, 29)}<circle cx="21" cy="20" r="5" fill="#fff" opacity=".45"/></svg>`;
-  if (c.t === "bilet") return `<svg ${SVGX} width="300" height="168" viewBox="0 0 72 40"><rect x="1" y="1" width="70" height="38" rx="3" fill="#EADFB8" stroke="#B49A69" stroke-width="1.2"/><line x1="18" y1="5" x2="18" y2="35" stroke="#B49A69" stroke-dasharray="2 2"/>${seal ? `<circle cx="10" cy="20" r="4.5" fill="#9F3029"/>` : ""}<text x="45" y="17" font-size="6.5" font-weight="700" text-anchor="middle" fill="#6D2620" font-family="sans-serif" letter-spacing=".5">KEHANET</text><text x="45" y="31" font-size="12" font-weight="800" text-anchor="middle" fill="#6D2620" font-family="sans-serif">2027</text></svg>`;
+  if (c.t === "bilet") return `<svg ${SVGX} width="300" height="168" viewBox="0 0 72 40"><rect x="1" y="1" width="70" height="38" rx="3" fill="#EADFB8" stroke="#B49A69" stroke-width="1.2"/><line x1="18" y1="5" x2="18" y2="35" stroke="#B49A69" stroke-dasharray="2 2"/>${seal ? `<circle cx="10" cy="20" r="4.5" fill="#9F3029"/>` : ""}<text x="45" y="17" font-size="6.5" font-weight="700" text-anchor="middle" fill="#6D2620" font-family="sans-serif" letter-spacing=".5">${LANG === "en" ? "PROPHECY" : "KEHANET"}</text><text x="45" y="31" font-size="12" font-weight="800" text-anchor="middle" fill="#6D2620" font-family="sans-serif">2027</text></svg>`;
   const d = design(c.d);
   return `<svg ${SVGX} width="220" height="290" viewBox="0 0 66 87"><rect x="1" y="1" width="64" height="85" rx="3" fill="${P}"/><rect x="4" y="4" width="58" height="79" rx="2" fill="${d[2]}"/><g transform="translate(9 6) scale(.8)">${ICONS[d[0]](d[2])}</g>${seal ? `<circle cx="33" cy="70" r="8" fill="#9F3029"/><circle cx="33" cy="70" r="5" fill="none" stroke="#C9584F" stroke-width="1.2"/>` : ""}</svg>`;
 }
@@ -278,7 +303,7 @@ function cardArt(c, seal){
 const Tree = (() => {
   const cv = document.createElement("canvas");
   cv.setAttribute("role", "img"); cv.tabIndex = 0;
-  cv.setAttribute("aria-label", "Döndürülebilen 3D yılbaşı ağacı. Sürükleyerek ya da ok tuşlarıyla çevir.");
+  cv.setAttribute("aria-label", L("Döndürülebilen 3D yılbaşı ağacı. Sürükleyerek ya da ok tuşlarıyla çevir."));
   const ctx = cv.getContext("2d");
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const TT = [[0.95,1.35,1.3,15],[1.55,1.15,1.0,13],[2.1,1.0,0.74,11],[2.62,0.88,0.5,9]];
@@ -298,7 +323,7 @@ const Tree = (() => {
   const IMG = {};
   const img = (k, svg) => { if (!IMG[k]) { const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); IMG[k] = im; } return IMG[k]; };
   const X = SVGX;
-  const front = c => img(c.t === "nazar" ? "nazar" : c.t === "bilet" ? "bilet" : "k" + design(c.d)[0], cardArt(c, true));
+  const front = c => img(c.t === "nazar" ? "nazar" : c.t === "bilet" ? "bilet" + LANG : "k" + design(c.d)[0], cardArt(c, true));
   const back = c => c.t === "nazar" ? front(c) : img("b" + c.t, c.t === "bilet"
     ? `<svg ${X} width="300" height="168" viewBox="0 0 72 40"><rect x="1" y="1" width="70" height="38" rx="3" fill="#E2D5A8" stroke="#B49A69" stroke-width="1.2"/></svg>`
     : `<svg ${X} width="220" height="290" viewBox="0 0 66 87"><rect x="1" y="1" width="64" height="85" rx="3" fill="#EFEDE4"/><g stroke="#C9C4B4" stroke-width="1"><path d="M10 50h30M10 58h30M10 66h30"/><path d="M46 12h12v15H46z" fill="none"/></g></svg>`);
@@ -555,7 +580,7 @@ const Tree = (() => {
       ctx.globalAlpha = 1;
     }
     if (mine.has(c.id) && !o.hid) {
-      const tx = "Senin hediyen", ly = p.y + off - 10*p.k - 8;
+      const tx = L("Senin hediyen"), ly = p.y + off - 10*p.k - 8;
       ctx.font = `700 ${Math.round(12*Math.min(1.25, p.k))}px Manrope, system-ui, sans-serif`;
       const tw = ctx.measureText(tx).width + 18, th2 = 22*Math.min(1.25, p.k), bob = RM ? 0 : Math.sin(t*2.4)*2;
       ctx.globalAlpha = p.z < 0 ? .35 : 1;
@@ -649,7 +674,7 @@ const Tree = (() => {
   const ro = new ResizeObserver(resize);
   const pts = new Map(); let sx = 0, sy = 0, lx = 0, ly = 0, pinch = 0, z0 = 1;
   function bind(el){
-    el.tabIndex = 0; el.setAttribute("role", "img"); el.setAttribute("aria-label", "Döndürülebilen 3D yılbaşı ağacı. Sürükleyerek ya da ok tuşlarıyla çevir.");
+    el.tabIndex = 0; el.setAttribute("role", "img"); el.setAttribute("aria-label", L("Döndürülebilen 3D yılbaşı ağacı. Sürükleyerek ya da ok tuşlarıyla çevir."));
     el.addEventListener("pointerdown", e => {
       el.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
       touched = performance.now(); face = null; vel = 0;
@@ -703,25 +728,25 @@ function render(){
   const T = S.code && db.trees[S.code];
   if (S.view === "tree" && T) return renderTree(T);
   S.view = "home";
-  app.innerHTML = `<div class="hero"><h1>Ağacını arkadaşların süslesin.</h1><p>Arkadaşların kart asar, 26 Aralık'ta açarsın.</p></div>
-  <div class="stage" id="stage"><p class="hint">Sürükle, döndür</p></div>
-  <div class="cta"><button class="btn" data-act="create">Ağacımı oluştur</button>
-  <button class="ghost" data-act="open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-4 4 3 3"/></svg>Ağacın var mı? <b>Kodunla aç</b></button>
-  ${REMOTE ? "" : `<p class="note" style="margin:4px 0 0">Prototip · veriler yalnızca bu cihazda saklanır</p>`}</div>`;
+  app.innerHTML = `<div class="hero"><h1>${L("Ağacını arkadaşların süslesin.")}</h1><p>${L("Arkadaşların kart asar, 26 Aralık'ta açarsın.")}</p></div>
+  <div class="stage" id="stage"><p class="hint">${L("Sürükle, döndür")}</p></div>
+  <div class="cta"><button class="btn" data-act="create">${L("Ağacımı oluştur")}</button>
+  <button class="ghost" data-act="open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-4 4 3 3"/></svg>${L("Ağacın var mı? ")}<b>${L("Kodunla aç")}</b></button>
+  ${REMOTE ? "" : `<p class="note" style="margin:4px 0 0">${L("Prototip · veriler yalnızca bu cihazda saklanır")}</p>`}</div>`;
   Tree.mount($("#stage"), draft || DEF, draft ? [] : SAMPLE);
 }
 function renderTree(T){
   const own = S.role === "owner", open = isOpen(T), n = T.cards.length;
   const mine = T.cards.filter(c => db.left[c.id] && Date.now() - db.left[c.id].at < 864e5);
-  app.innerHTML = `<div class="hero"><h1>${esc(gen(T.name))} ağacı</h1>
-  <p>${own ? (open ? "Mühürler açıldı. Okumak için karta dokun." : "Kimin astığını görürsün, mesajlar 26 Aralık'ta açılır.") : open ? "Mühürler açıldı, artık kart asılamıyor." : "Kartını as, 26 Aralık'ta yalnızca sahibi okur."}</p>
-  <div class="meta"><span class="pill">${n} çam sakızı asılı</span>${open ? `<span class="pill red">Mühürler açık</span>` : `<span class="pill" id="cd">26 Aralık'a ${left(T)}</span>`}</div>${n === 0 ? `<p class="empty">${own ? "Henüz kart yok. Linkini paylaş, dallar dolsun." : "Henüz kart yok. İlk kartı sen as!"}</p>` : ""}</div>
-  <div class="stage" id="stage"><p class="hint">Sürükle, döndür</p>${n > Tree.MAX ? `<span class="pill more">+${n - Tree.MAX} kart daha</span>` : ""}</div>
+  app.innerHTML = `<div class="hero"><h1>${LX.title(T.name)}</h1>
+  <p>${L(own ? (open ? "Mühürler açıldı. Okumak için karta dokun." : "Kimin astığını görürsün, mesajlar 26 Aralık'ta açılır.") : open ? "Mühürler açıldı, artık kart asılamıyor." : "Kartını as, 26 Aralık'ta yalnızca sahibi okur.")}</p>
+  <div class="meta"><span class="pill">${LX.count(n)}</span>${open ? `<span class="pill red">${L("Mühürler açık")}</span>` : `<span class="pill" id="cd">${LX.until(left(T))}</span>`}</div>${n === 0 ? `<p class="empty">${L(own ? "Henüz kart yok. Linkini paylaş, dallar dolsun." : "Henüz kart yok. İlk kartı sen as!")}</p>` : ""}</div>
+  <div class="stage" id="stage"><p class="hint">${L("Sürükle, döndür")}</p>${n > Tree.MAX ? `<span class="pill more">${LX.more(n - Tree.MAX)}</span>` : ""}</div>
   <div class="cta">${own
-    ? `<button class="btn" data-act="share">Ağacımı paylaş</button><div class="row"><button class="ghost" data-act="codes">Kodlarım</button><button class="ghost" data-act="edit">Ağacı düzenle</button></div>`
-    : `${open ? "" : `<button class="btn" data-act="leave">Bir çam sakızı bırak</button>`}${mine.slice(-1).map(c => `<button class="link" data-act="del" data-id="${esc(c.id)}"><b>Kartımı sil</b> · ${Math.ceil((864e5 - (Date.now() - db.left[c.id].at))/36e5)} saat kaldı</button>`).join("")}<button class="link" data-act="home">Sen de <b>ağacını oluştur</b></button>`}
+    ? `<button class="btn" data-act="share">${L("Ağacımı paylaş")}</button><div class="row"><button class="ghost" data-act="codes">${L("Kodlarım")}</button><button class="ghost" data-act="edit">${L("Ağacı düzenle")}</button></div>`
+    : `${open ? "" : `<button class="btn" data-act="leave">${L("Bir çam sakızı bırak")}</button>`}${mine.slice(-1).map(c => `<button class="link" data-act="del" data-id="${esc(c.id)}"><b>${L("Kartımı sil")}</b> · ${LX.hrs(Math.ceil((864e5 - (Date.now() - db.left[c.id].at))/36e5))}</button>`).join("")}<button class="link" data-act="home">${L("Sen de ")}<b>${L("ağacını oluştur")}</b></button>`}
   </div>
-  ${testMode(T) ? `<div class="demo"><span>Prototip:</span><button data-act="role">${own ? "Ziyaretçi gözüyle bak" : "Sahip gözüyle bak"}</button><button data-act="jump">${S.forceOpen ? "Bugüne dön" : "26 Aralık'a atla"}</button></div>` : ""}`;
+  ${testMode(T) ? `<div class="demo"><span>${L("Prototip:")}</span><button data-act="role">${L(own ? "Ziyaretçi gözüyle bak" : "Sahip gözüyle bak")}</button><button data-act="jump">${L(S.forceOpen ? "Bugüne dön" : "26 Aralık'a atla")}</button></div>` : ""}`;
   Tree.mount($("#stage"), T.cfg, T.cards, newId, own ? [] : T.cards.filter(c => db.left[c.id]).map(c => c.id));
 }
 
@@ -730,7 +755,7 @@ const sheet = $("#sheet"), scrim = $("#scrim");
 let onClose = null;
 function openSheet(title, sub, body, foot, low){
   sheet.className = "sheet" + (low ? " low" : "");
-  sheet.innerHTML = `<div class="grab"></div><div class="sh"><div><h2 id="shTitle">${title}</h2>${sub ? `<p>${sub}</p>` : ""}</div><button class="ico" data-act="close" aria-label="Kapat"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="sb">${body}</div>${foot ? `<div class="sf">${foot}</div>` : ""}`;
+  sheet.innerHTML = `<div class="grab"></div><div class="sh"><div><h2 id="shTitle">${title}</h2>${sub ? `<p>${sub}</p>` : ""}</div><button class="ico" data-act="close" aria-label="${L("Kapat")}"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="sb">${body}</div>${foot ? `<div class="sf">${foot}</div>` : ""}`;
   requestAnimationFrame(() => { sheet.classList.add("on"); scrim.classList.add("on"); });
 }
 function closeSheet(){ sheet.classList.remove("on"); scrim.classList.remove("on"); const f = onClose; onClose = null; if (f) f(); }
@@ -738,7 +763,7 @@ scrim.onclick = closeSheet;
 addEventListener("keydown", e => { if (e.key === "Escape" && sheet.classList.contains("on")) closeSheet(); });
 let tt;
 function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2800); }
-const radios = (name, list, cur) => list.map(([k, l]) => `<button type="button" class="opt" role="radio" data-r="${name}" data-v="${k}" aria-checked="${k === cur}">${l}</button>`).join("");
+const radios = (name, list, cur) => list.map(row => [row[0], nm(row)]).map(([k, l]) => `<button type="button" class="opt" role="radio" data-r="${name}" data-v="${k}" aria-checked="${k === cur}">${l}</button>`).join("");
 
 function createSheet(edit){
   const T = edit && db.trees[S.code];
@@ -746,14 +771,14 @@ function createSheet(edit){
   const nm = T ? T.name : "";
   document.body.classList.add("drafting");
   if (!edit) render();
-  const gname = GLAZES.find(g => g[1] === draft.glaze)?.[0] || "";
-  openSheet(edit ? "Ağacını düzenle" : "Ağacını oluştur", "Görünüşünü seç. İstediğin zaman değiştirebilirsin.",
-   `<label class="l" for="nm">Adın</label><input class="in" id="nm" maxlength="24" placeholder="Ayşe" value="${esc(nm)}" autocomplete="given-name">
-    <div class="l">Renk<span id="gn">${gname}</span></div><div class="sw" role="radiogroup" aria-label="Renk">${GLAZES.map(([n, c]) => `<button type="button" role="radio" data-r="glaze" data-v="${c}" data-n="${n}" aria-label="${n}" aria-checked="${c === draft.glaze}" style="background:${c}"></button>`).join("")}</div>
-    <div class="l">Tepe süsü</div><div class="opts" role="radiogroup">${radios("topper", TOPPERS, draft.topper)}</div>
-    <div class="l">Işıklar</div><div class="opts" role="radiogroup">${radios("lights", LIGHTS, draft.lights)}</div>
-    <div class="l">Süsler</div><div class="opts" role="radiogroup">${radios("baubles", BAUBLES, draft.baubles)}</div>`,
-   `<button class="btn wide" data-act="${edit ? "saveEdit" : "make"}">${edit ? "Kaydet" : "Ağacımı oluştur"}</button><p class="note">Ücretsiz, hesap açmana gerek yok.</p>`, true);
+  const gg = GLAZES.find(g => g[1] === draft.glaze); const gname = gg ? gName(gg) : "";
+  openSheet(L(edit ? "Ağacını düzenle" : "Ağacını oluştur"), L("Görünüşünü seç. İstediğin zaman değiştirebilirsin."),
+   `<label class="l" for="nm">${L("Adın")}</label><input class="in" id="nm" maxlength="24" placeholder="${L("Ayşe")}" value="${esc(nm)}" autocomplete="given-name">
+    <div class="l">${L("Renk")}<span id="gn">${gname}</span></div><div class="sw" role="radiogroup" aria-label="${L("Renk")}">${GLAZES.map(g => [gName(g), g[1]]).map(([n, c]) => `<button type="button" role="radio" data-r="glaze" data-v="${c}" data-n="${n}" aria-label="${n}" aria-checked="${c === draft.glaze}" style="background:${c}"></button>`).join("")}</div>
+    <div class="l">${L("Tepe süsü")}</div><div class="opts" role="radiogroup">${radios("topper", TOPPERS, draft.topper)}</div>
+    <div class="l">${L("Işıklar")}</div><div class="opts" role="radiogroup">${radios("lights", LIGHTS, draft.lights)}</div>
+    <div class="l">${L("Süsler")}</div><div class="opts" role="radiogroup">${radios("baubles", BAUBLES, draft.baubles)}</div>`,
+   `<button class="btn wide" data-act="${edit ? "saveEdit" : "make"}">${L(edit ? "Kaydet" : "Ağacımı oluştur")}</button><p class="note">${L("Ücretsiz, hesap açmana gerek yok.")}</p>`, true);
   onClose = () => { draft = null; document.body.classList.remove("drafting"); render(); };
 }
 function preview(){
@@ -762,15 +787,15 @@ function preview(){
 }
 async function makeTree(){
   const nm = $("#nm").value.trim();
-  if (!nm) { $("#nm").focus(); toast("Önce adını yaz."); return; }
-  if (busy) return; busy = true; const b = $('[data-act="make"]'); if (b) { b.disabled = true; b.textContent = "Oluşturuluyor…"; }
+  if (!nm) { $("#nm").focus(); toast(L("Önce adını yaz.")); return; }
+  if (busy) return; busy = true; const b = $('[data-act="make"]'); if (b) { b.disabled = true; b.textContent = L("Oluşturuluyor…"); }
   try {
     const r = await API.create(nm, Object.assign({}, draft));
     db.owned[r.code] = r.access; save();
     onClose = null; draft = null; document.body.classList.remove("drafting"); closeSheet();
     await openTree(r.code);
     setTimeout(() => codesSheet(true), 350);
-  } catch (e) { fail(e); if (b) { b.disabled = false; b.textContent = "Ağacımı oluştur"; } }
+  } catch (e) { fail(e); if (b) { b.disabled = false; b.textContent = L("Ağacımı oluştur"); } }
   busy = false;
 }
 async function openTree(code, access, quiet){
@@ -782,7 +807,7 @@ async function openTree(code, access, quiet){
     if (e.message === "erisim" && !access) { delete db.owned[code]; save(); try { T = await API.get(code); } catch (e2) { fail(e2); return false; } }
     else { fail(e); return false; }
   }
-  if (!T) { if (!quiet) toast(ERR.yok); return false; }
+  if (!T) { if (!quiet) toast(errMsg("yok")); return false; }
   db.trees[code] = T;
   if (access) { db.owned[code] = access; save(); }
   S = {view:"tree", code, role:T.owner ? "owner" : "visitor", forceOpen:false};
@@ -792,58 +817,58 @@ async function openTree(code, access, quiet){
 }
 function codesSheet(first){
   const T = db.trees[S.code];
-  openSheet(first ? "Ağacın hazır" : "Kodların", first ? "Bu iki kodu sakla. Başka telefondan ağacına bunlarla girersin." : "Başka telefondan ağacına bu kodlarla girersin.",
-   `<div class="code"><div><small>Ağaç kodu</small><b>${esc(T.code)}</b></div><div><small>Erişim kodu</small><b>${esc(db.owned[T.code] || T.access || "")}</b></div></div>
-    <p class="warn">Ekran görüntüsünü al ya da kendine mesaj at. Erişim kodu olmadan ağacına sahibi olarak giremezsin.</p>`,
-   `<button class="btn wide" data-act="${first ? "share" : "close"}">${first ? "Ağacımı paylaş" : "Tamam"}</button>`);
+  openSheet(L(first ? "Ağacın hazır" : "Kodların"), L(first ? "Bu iki kodu sakla. Başka telefondan ağacına bunlarla girersin." : "Başka telefondan ağacına bu kodlarla girersin."),
+   `<div class="code"><div><small>${L("Ağaç kodu")}</small><b>${esc(T.code)}</b></div><div><small>${L("Erişim kodu")}</small><b>${esc(db.owned[T.code] || T.access || "")}</b></div></div>
+    <p class="warn">${L("Ekran görüntüsünü al ya da kendine mesaj at. Erişim kodu olmadan ağacına sahibi olarak giremezsin.")}</p>`,
+   `<button class="btn wide" data-act="${first ? "share" : "close"}">${L(first ? "Ağacımı paylaş" : "Tamam")}</button>`);
 }
 function shareSheet(){
   const T = db.trees[S.code], url = shareBase() + T.code;
-  const msg = `Ağacıma bir çam sakızı as, 26 Aralık'ta açacağım: ${url}`;
-  openSheet("Ağacını paylaş", "Linki açan herkes ağacına kart asabilir.",
+  const msg = LX.share(url);
+  openSheet(L("Ağacını paylaş"), L("Linki açan herkes ağacına kart asabilir."),
    `<div class="in" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="overflow-wrap:anywhere">${esc(url)}</span></div>
-    ${REMOTE && !T.demo ? `<div style="height:14px"></div>` : `<p class="note" style="text-align:left;margin:6px 2px 14px">Prototipte örnek bir adres gösteriliyor.</p>`}
-    <div class="types"><button class="type" data-act="copy" data-t="${esc(url)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span><b>Linki kopyala</b><small>Instagram bio'na ya da hikâyene ekle</small></span></button>
-    <a class="type" style="text-decoration:none;color:inherit" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/></svg><span><b>WhatsApp'ta gönder</b><small>Hazır mesajla birlikte</small></span></a></div>`, "");
+    ${REMOTE && !T.demo ? `<div style="height:14px"></div>` : `<p class="note" style="text-align:left;margin:6px 2px 14px">${L("Prototipte örnek bir adres gösteriliyor.")}</p>`}
+    <div class="types"><button class="type" data-act="copy" data-t="${esc(url)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span><b>${L("Linki kopyala")}</b><small>${L("Instagram bio'na ya da hikâyene ekle")}</small></span></button>
+    <a class="type" style="text-decoration:none;color:inherit" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/></svg><span><b>${L("WhatsApp'ta gönder")}</b><small>${L("Hazır mesajla birlikte")}</small></span></a></div>`, "");
 }
 function openSheetCode(){
-  openSheet("Kodunla aç", "Ağaç kodunu yaz. Sahibiysen erişim kodunu da ekle.",
-   `<label class="l" for="oc">Ağaç kodu</label><input class="in" id="oc" maxlength="6" placeholder="K7RM2P" autocapitalize="characters" style="text-transform:uppercase">
-    <label class="l" for="oa">Erişim kodu <span style="font-weight:400;color:var(--mute)">(isteğe bağlı)</span></label><input class="in" id="oa" maxlength="9" placeholder="1234-5678" inputmode="numeric">`,
-   `<button class="btn wide" data-act="doOpen">Ağacı aç</button>`);
+  openSheet(L("Kodunla aç"), L("Ağaç kodunu yaz. Sahibiysen erişim kodunu da ekle."),
+   `<label class="l" for="oc">${L("Ağaç kodu")}</label><input class="in" id="oc" maxlength="6" placeholder="K7RM2P" autocapitalize="characters" style="text-transform:uppercase">
+    <label class="l" for="oa">Erişim kodu <span style="font-weight:400;color:var(--mute)">${L("(isteğe bağlı)")}</span></label><input class="in" id="oa" maxlength="9" placeholder="1234-5678" inputmode="numeric">`,
+   `<button class="btn wide" data-act="doOpen">${L("Ağacı aç")}</button>`);
 }
 async function doOpen(){
   const c = $("#oc").value.trim().toUpperCase(), a = $("#oa").value.trim();
-  if (c.length !== 6) { toast("Ağaç kodu 6 karakter."); return; }
+  if (c.length !== 6) { toast(L("Ağaç kodu 6 karakter.")); return; }
   if (busy) return; busy = true;
   if (await openTree(c, a)) closeSheet();
   busy = false;
 }
-let L = {t:"kart", d:"galata"};
+let LL = {t:"kart", d:"galata"};
 function leaveSheet(){
   const T = db.trees[S.code];
-  if (T.cards.length >= 300) { toast(ERR.dolu); return; }
-  L = {t:"kart", d:"galata"};
-  openSheet("Bir çam sakızı bırak", `${esc(gen(T.name))} ağacına as. 26 Aralık'a kadar mühürlü kalır.`,
-   `<div class="l" style="margin-top:6px">Ne asmak istersin?</div><div class="types" role="radiogroup">${TYPES.map(([k, n, s]) => `<button type="button" class="type" role="radio" data-r="ltype" data-v="${k}" aria-checked="${k === L.t}"><svg width="40" height="44" viewBox="-20 -10 40 50" aria-hidden="true">${cardGlyph({t:k, d:"galata"}, 0, 0, 0).replace(' class="card"', "").replace('data-card=', 'data-x=')}</svg><span><b>${n}</b><small>${s}</small></span></button>`).join("")}</div>
-    <div id="dz"><div class="l">Kartpostal</div><div class="designs" role="radiogroup">${DESIGNS.map(([k, n, b]) => `<button type="button" class="design" role="radio" data-r="ldesign" data-v="${k}" aria-checked="${k === L.d}"><svg viewBox="0 0 60 75" style="background:${b}"><g transform="translate(0 7)">${ICONS[k](b)}</g></svg>${n}</button>`).join("")}</div></div>
-    <label class="l" for="msg" id="ml">Mesajın</label><textarea class="in" id="msg" maxlength="280" placeholder="Yeni yılda seninle daha çok vapur yolculuğu..."></textarea><div class="count"><span id="mc">0</span>/280</div>
-    <label class="l" for="sig">İmzan</label><input class="in" id="sig" maxlength="24" placeholder="Mehmet">`,
-   `<button class="btn wide" data-act="hang">Mühürle ve as</button><p class="note">Astıktan sonra 24 saat içinde silebilirsin.</p>`);
+  if (T.cards.length >= 300) { toast(errMsg("dolu")); return; }
+  LL = {t:"kart", d:"galata"};
+  openSheet(L("Bir çam sakızı bırak"), LX.leaveSub(T.name),
+   `<div class="l" style="margin-top:6px">${L("Ne asmak istersin?")}</div><div class="types" role="radiogroup">${TYPES.map(r => LANG === "en" ? [r[0], r[3], r[4]] : r).map(([k, n, s]) => `<button type="button" class="type" role="radio" data-r="ltype" data-v="${k}" aria-checked="${k === LL.t}"><svg width="40" height="44" viewBox="-20 -10 40 50" aria-hidden="true">${cardGlyph({t:k, d:"galata"}, 0, 0, 0).replace(' class="card"', "").replace('data-card=', 'data-x=')}</svg><span><b>${n}</b><small>${s}</small></span></button>`).join("")}</div>
+    <div id="dz"><div class="l">${L("Kartpostal")}</div><div class="designs" role="radiogroup">${DESIGNS.map(r => [r[0], LANG === "en" ? r[3] : r[1], r[2]]).map(([k, n, b]) => `<button type="button" class="design" role="radio" data-r="ldesign" data-v="${k}" aria-checked="${k === LL.d}"><svg viewBox="0 0 60 75" style="background:${b}"><g transform="translate(0 7)">${ICONS[k](b)}</g></svg>${n}</button>`).join("")}</div></div>
+    <label class="l" for="msg" id="ml">${L("Mesajın")}</label><textarea class="in" id="msg" maxlength="280" placeholder="${L("Yeni yılda seninle daha çok vapur yolculuğu...")}"></textarea><div class="count"><span id="mc">0</span>/280</div>
+    <label class="l" for="sig">${L("İmzan")}</label><input class="in" id="sig" maxlength="24" placeholder="${L("Mehmet")}">`,
+   `<button class="btn wide" data-act="hang">${L("Mühürle ve as")}</button><p class="note">${L("Astıktan sonra 24 saat içinde silebilirsin.")}</p>`);
 }
 function syncLeave(){
-  $("#dz").style.display = L.t === "kart" ? "" : "none";
-  $("#ml").textContent = L.t === "bilet" ? "Kehanetin (2027'de…)" : L.t === "nazar" ? "Dileğin" : "Mesajın";
-  $("#msg").placeholder = L.t === "bilet" ? "...nihayet ehliyetini alacaksın." : L.t === "nazar" ? "Yeni yıl sana sağlık, huzur ve bol kahkaha getirsin." : "Yeni yılda seninle daha çok vapur yolculuğu...";
+  $("#dz").style.display = LL.t === "kart" ? "" : "none";
+  $("#ml").textContent = L(LL.t === "bilet" ? "Kehanetin (2027'de…)" : LL.t === "nazar" ? "Dileğin" : "Mesajın");
+  $("#msg").placeholder = L(LL.t === "bilet" ? "...nihayet ehliyetini alacaksın." : LL.t === "nazar" ? "Yeni yıl sana sağlık, huzur ve bol kahkaha getirsin." : "Yeni yılda seninle daha çok vapur yolculuğu...");
 }
 async function hang(){
   const m = $("#msg").value.trim(), g = $("#sig").value.trim();
-  if (m.length < 3) { $("#msg").focus(); toast("Birkaç kelime yaz."); return; }
-  if (!g) { $("#sig").focus(); toast("İmzanı ekle."); return; }
+  if (m.length < 3) { $("#msg").focus(); toast(L("Birkaç kelime yaz.")); return; }
+  if (!g) { $("#sig").focus(); toast(L("İmzanı ekle.")); return; }
   if (busy) return; busy = true;
-  const b = $('[data-act="hang"]'); if (b) { b.disabled = true; b.textContent = "Asılıyor…"; }
-  const T = db.trees[S.code], c = {t:L.t, m, s:g};
-  if (L.t === "kart") c.d = L.d;
+  const b = $('[data-act="hang"]'); if (b) { b.disabled = true; b.textContent = L("Asılıyor…"); }
+  const T = db.trees[S.code], c = {t:LL.t, m, s:g};
+  if (LL.t === "kart") c.d = LL.d;
   try {
     const r = await API.add(T.code, c);
     c.id = r.id; c.at = r.at; c.no = r.no || "";
@@ -851,15 +876,15 @@ async function hang(){
     T.cards.push(c); db.left[c.id] = {at:r.at, t:r.token}; save();
     newId = c.id; closeSheet(); render(); newId = null;
     flyIn(Object.assign({}, c, {m, s:g}));
-  } catch (e) { fail(e); if (b) { b.disabled = false; b.textContent = "Mühürle ve as"; } }
+  } catch (e) { fail(e); if (b) { b.disabled = false; b.textContent = L("Mühürle ve as"); } }
   busy = false;
 }
 function flyIn(c){
-  const done = () => { Tree.reveal(c.id); toast("Asıldı! Senin hediyen artık ağaçta."); };
+  const done = () => { Tree.reveal(c.id); toast(L("Asıldı! Senin hediyen artık ağaçta.")); };
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !Element.prototype.animate) { done(); return; }
   const el = document.createElement("div");
   el.className = "fly " + c.t;
-  el.innerHTML = `<div class="fc">${cardArt(c, false)}${c.t === "nazar" ? `<i class="glint"></i>` : `<i class="seal"></i>`}</div><p class="fl">${c.t === "nazar" ? "Dilek boncuğa işleniyor" : "Mumla mühürleniyor"}</p>`;
+  el.innerHTML = `<div class="fc">${cardArt(c, false)}${c.t === "nazar" ? `<i class="glint"></i>` : `<i class="seal"></i>`}</div><p class="fl">${L(c.t === "nazar" ? "Dilek boncuğa işleniyor" : "Mumla mühürleniyor")}</p>`;
   document.body.append(el);
   const fc = el.querySelector(".fc"), mk = el.querySelector(".seal,.glint"), lbl = el.querySelector(".fl");
   const T0 = "translate(-50%,-50%)";
@@ -882,20 +907,33 @@ function flyIn(c){
 }
 function readSheet(c){
   let body;
-  if (c.t === "bilet") body = `<div class="ticket reveal"><div class="no"><span>2027 KEHANETİ</span><span>No ${esc(c.no)}</span></div><div class="txt">2027'de ${esc(c.m)}</div><div style="font-size:14px">— ${esc(c.s)}</div></div>`;
+  if (c.t === "bilet") body = `<div class="ticket reveal"><div class="no"><span>${L("2027 KEHANETİ")}</span><span>No ${esc(c.no)}</span></div><div class="txt">${LX.in27(esc(c.m))}</div><div style="font-size:14px">— ${esc(c.s)}</div></div>`;
   else if (c.t === "nazar") body = `<div class="post reveal"><div class="art" style="background:#DCE6F2"><svg viewBox="0 0 60 60">${nazar(30, 30, 26)}</svg></div><div class="txt">${esc(c.m)}<span class="sig">— ${esc(c.s)}</span></div></div>`;
   else { const d = design(c.d); body = `<div class="post reveal"><div class="art" style="background:${d[2]}"><svg viewBox="0 0 60 60">${ICONS[d[0]](d[2])}</svg></div><div class="txt">${esc(c.m)}<span class="sig">— ${esc(c.s)}</span></div></div>`; }
-  openSheet(c.t === "bilet" ? "Kehanet bileti" : c.t === "nazar" ? "Nazar boncuğu" : "Kartpostal", `${esc(c.s)} astı`, body, "");
+  openSheet(L(c.t === "bilet" ? "Kehanet bileti" : c.t === "nazar" ? "Nazar boncuğu" : "Kartpostal"), LX.by(esc(c.s)), body, "");
 }
 async function tapCard(id){
   const T = db.trees[S.code]; let c = T && T.cards.find(x => x.id === id);
-  if (!c) { if (S.view === "home") toast("Kendi ağacını oluştur, arkadaşların kart assın!"); return; }
-  if (S.role !== "owner") { toast(db.left[id] ? "Senin hediyen · 26 Aralık'ta açılacak." : "Mühürlü. Yalnızca ağacın sahibi okuyabilir."); return; }
-  if (!isOpen(T)) { toast(`${c.s || "Biri"} astı · 26 Aralık'ta açılacak`); return; }
-  if (!c.m && REMOTE && !T.demo) { if (!(await openTree(T.code))) return; c = db.trees[T.code].cards.find(x => x.id === id); if (!c || !c.m) { toast("Mesaj yüklenemedi, tekrar dene."); return; } }
+  if (!c) { if (S.view === "home") toast(L("Kendi ağacını oluştur, arkadaşların kart assın!")); return; }
+  if (S.role !== "owner") { toast(L(db.left[id] ? "Senin hediyen · 26 Aralık'ta açılacak." : "Mühürlü. Yalnızca ağacın sahibi okuyabilir.")); return; }
+  if (!isOpen(T)) { toast(LX.sealedBy(c.s)); return; }
+  if (!c.m && REMOTE && !T.demo) { if (!(await openTree(T.code))) return; c = db.trees[T.code].cards.find(x => x.id === id); if (!c || !c.m) { toast(L("Mesaj yüklenemedi, tekrar dene.")); return; } }
   readSheet(c);
 }
 function helpSheet(){
+  const QEN = [
+    ["What is Çam Sakızı?","<p>A New Year tree that your friends and family fill with cards carrying their messages. The name comes from a Turkish saying about a small but heartfelt gift: “a pine resin, a shepherd's present”. The cards open on Dec 26.</p>"],
+    ["How do people hang cards on my tree?","<ol><li>Tap “Share my tree”.</li><li>Send the link on WhatsApp or anywhere you like.</li><li>Add it to your Instagram story if you want.</li></ol><p>Anyone who opens your link can hang a card.</p>"],
+    ["Who can read the messages?","<p>Only the tree's owner, from Dec 26. Visitors see the sealed cards, but not who hung them or what they say.</p>"],
+    ["When do the cards open?","<p>At midnight on Dec 26, in the tree owner's time zone. Until then you can see how many cards there are and who hung them, but you can't open them.</p>"],
+    ["What are the evil eye bead and prophecy ticket?","<p>Instead of a postcard you can hang an evil eye bead with a wish inside, or a prediction ticket that starts with “In 2027…”. Tickets open on Dec 26 like lottery tickets.</p>"],
+    ["How do I get back to my tree?","<p>Open your tree's link on the phone you made it on and it will know you. On another phone, tap “Open with code” on the home page and enter the tree code and access code.</p>"],
+    ["I lost my access code","<p>Open your tree on the same phone and app where you made it and tap “My codes”. Take a screenshot when you find it: without it there's no other way in as the owner.</p>"],
+    ["How many cards can a tree hold?","<p>Plenty. The tree shows 24 at a time, but every card counts and you open them all on Dec 26.</p>"],
+    ["Can I delete a card I hung?","<p>Yes, within 24 hours. Open the tree on the same phone and browser and tap “Delete my card”.</p>"],
+    ["Does it cost anything? Do I need an account?","<p>No. It's free and you don't need an account.</p>"],
+    ["What happens to my data?","<p>We only keep the name on the tree and each card's message and signature; we never ask for an email, phone number or location. Only the tree's owner can read messages, after Dec 26. Trees and all their cards are deleted automatically 45 days after opening.</p>"]
+  ];
   const Q = [
     ["Çam Sakızı nedir?","<p>Arkadaşlarının ve ailenin içine mesaj yazıp dallarına astığı bir yılbaşı ağacı. Adı “çam sakızı çoban armağanı” deyiminden geliyor: küçük ama içten bir hediye. Kartlar 26 Aralık'ta açılır.</p>"],
     ["Bana nasıl kart asarlar?","<ol><li>“Ağacımı paylaş”a dokun.</li><li>Linki WhatsApp'tan ya da istediğin yerden gönder.</li><li>İstersen linki Instagram hikâyene ekle.</li></ol><p>Linki açan herkes ağacına kart asabilir.</p>"],
@@ -909,9 +947,16 @@ function helpSheet(){
     ["Ücretli mi? Hesap gerekiyor mu?","<p>Hayır. Ücretsiz ve hesap açmana gerek yok.</p>"],
     ["Verilerim ne oluyor?","<p>Sadece ağaçtaki adı, kartların mesajını ve imzasını saklıyoruz; e-posta, telefon ya da konum istemiyoruz. Mesajları yalnızca ağacın sahibi, 26 Aralık'tan sonra okuyabilir. Ağaçlar ve içindeki tüm kartlar açılıştan 45 gün sonra kendiliğinden silinir.</p>"]
   ];
-  openSheet("Nasıl çalışır", "En çok sorulanlar.", Q.map(([q, a], i) => `<details${i ? "" : " open"}><summary>${q}</summary>${a}</details>`).join(""), "");
+  openSheet(L("Nasıl çalışır"), L("En çok sorulanlar."), (LANG === "en" ? QEN : Q).map(([q, a], i) => `<details${i ? "" : " open"}><summary>${q}</summary>${a}</details>`).join(""), "");
 }
 
+function applyLang(){
+  document.documentElement.lang = LANG;
+  const lb = $("#lngBtn"); if (lb) { lb.textContent = LANG === "en" ? "TR" : "EN"; lb.setAttribute("aria-label", LANG === "en" ? "Türkçe" : "English"); }
+  $("#helpBtn")?.setAttribute("aria-label", L("Nasıl çalışır"));
+  document.querySelector(".logo")?.setAttribute("aria-label", L("Çam Sakızı, ana sayfa"));
+}
+applyLang();
 /* ---------- olaylar ---------- */
 document.addEventListener("click", e => {
   const cg = e.target.closest("[data-card]");
@@ -920,8 +965,8 @@ document.addEventListener("click", e => {
   if (r) {
     r.parentElement.querySelectorAll("[data-r]").forEach(b => b.setAttribute("aria-checked", b === r));
     const k = r.dataset.r, v = r.dataset.v;
-    if (k === "ltype") { L.t = v; syncLeave(); }
-    else if (k === "ldesign") L.d = v;
+    if (k === "ltype") { LL.t = v; syncLeave(); }
+    else if (k === "ldesign") LL.d = v;
     else { draft[k] = v; if (k === "glaze") $("#gn").textContent = r.dataset.n; preview(); }
     return;
   }
@@ -929,33 +974,34 @@ document.addEventListener("click", e => {
   const act = a.dataset.act;
   if (act === "home") { closeSheet(); S = {view:"home", code:null, role:"owner", forceOpen:false}; if (REMOTE) { try { history.replaceState(null, "", "/"); } catch (e) {} } render(); scrollTo(0, 0); }
   else if (act === "close") closeSheet();
+  else if (act === "lang") { LANG = LANG === "en" ? "tr" : "en"; try { localStorage.setItem("camsakizi-lang", LANG); } catch (e) {} if (sheet.classList.contains("on")) { onClose = null; draft = null; document.body.classList.remove("drafting"); sheet.classList.remove("on"); scrim.classList.remove("on"); } applyLang(); render(); }
   else if (act === "help") helpSheet();
   else if (act === "create") createSheet(false);
   else if (act === "edit") createSheet(true);
   else if (act === "make") makeTree();
-  else if (act === "saveEdit") { const nm = $("#nm").value.trim(); if (!nm) { toast("Adını yaz."); return; } const T = db.trees[S.code], cfg = Object.assign({}, draft);
-    API.update(T.code, db.owned[T.code], nm, cfg).then(() => { T.name = nm; T.cfg = cfg; save(); closeSheet(); toast("Kaydedildi."); }, fail); }
+  else if (act === "saveEdit") { const nm = $("#nm").value.trim(); if (!nm) { toast(L("Adını yaz.")); return; } const T = db.trees[S.code], cfg = Object.assign({}, draft);
+    API.update(T.code, db.owned[T.code], nm, cfg).then(() => { T.name = nm; T.cfg = cfg; save(); closeSheet(); toast(L("Kaydedildi.")); }, fail); }
   else if (act === "open") openSheetCode();
   else if (act === "doOpen") doOpen();
   else if (act === "codes") codesSheet(false);
   else if (act === "share") shareSheet();
   else if (act === "leave") leaveSheet();
   else if (act === "hang") hang();
-  else if (act === "copy") { navigator.clipboard?.writeText(a.dataset.t).then(() => toast("Link kopyalandı."), () => toast("Kopyalanamadı, linki elle seç.")) ?? toast("Kopyalanamadı, linki elle seç."); }
+  else if (act === "copy") { navigator.clipboard?.writeText(a.dataset.t).then(() => toast(L("Link kopyalandı.")), () => toast(L("Kopyalanamadı, linki elle seç."))) ?? toast(L("Kopyalanamadı, linki elle seç.")); }
   else if (act === "del") { const T = db.trees[S.code], id = a.dataset.id;
-    API.del(T.code, id).then(() => { T.cards = T.cards.filter(c => c.id !== id); delete db.left[id]; save(); render(); toast("Kartın silindi."); }, () => toast("Kart silinemedi. 24 saat geçmiş olabilir.")); }
+    API.del(T.code, id).then(() => { T.cards = T.cards.filter(c => c.id !== id); delete db.left[id]; save(); render(); toast(L("Kartın silindi.")); }, () => toast(L("Kart silinemedi. 24 saat geçmiş olabilir."))); }
   else if (act === "role" && testMode(db.trees[S.code])) { S.role = S.role === "owner" ? "visitor" : "owner"; render(); }
-  else if (act === "jump" && testMode(db.trees[S.code])) { S.forceOpen = !S.forceOpen; render(); if (S.forceOpen) toast("26 Aralık 00:00 — mühürler açıldı!"); }
+  else if (act === "jump" && testMode(db.trees[S.code])) { S.forceOpen = !S.forceOpen; render(); if (S.forceOpen) toast(L("26 Aralık 00:00 — mühürler açıldı!")); }
 });
 document.addEventListener("input", e => { if (e.target.id === "msg") $("#mc").textContent = e.target.value.length; });
-setInterval(() => { const c = $("#cd"), T = db.trees[S.code]; if (!c) return; if (S.view === "tree" && T && Date.now() >= openAt(T) && !T.demo) { if (REMOTE) openTree(T.code); else render(); return; } c.textContent = "26 Aralık'a " + left(T); }, 30000);
+setInterval(() => { const c = $("#cd"), T = db.trees[S.code]; if (!c) return; if (S.view === "tree" && T && Date.now() >= openAt(T) && !T.demo) { if (REMOTE) openTree(T.code); else render(); return; } c.textContent = LX.until(left(T)); }, 30000);
 
 const h = window.claude?.hot;
 h?.snapshot?.(() => ({S}));
 const start = d => {
   const m = location.pathname.match(/^\/([A-Za-z0-9]{6})\/?$/);
   if (REMOTE && m) {
-    app.innerHTML = `<div class="hero"><h1>&nbsp;</h1><p>Ağaç yükleniyor…</p></div><div class="stage" id="stage"></div>`;
+    app.innerHTML = `<div class="hero"><h1>&nbsp;</h1><p>${L("Ağaç yükleniyor…")}</p></div><div class="stage" id="stage"></div>`;
     Tree.mount($("#stage"), DEF, []);
     openTree(m[1], null, false).then(ok => { if (!ok) { try { history.replaceState(null, "", "/"); } catch (e) {} render(); } }); return; }
   if (d && d.S && (d.S.view === "home" || db.trees[d.S.code])) S = d.S; render();
