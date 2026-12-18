@@ -11,13 +11,13 @@
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Çam Sakızı · Ağacını arkadaşların süslesin">
 <meta property="og:description" content="Arkadaşların ağacına mesajlı kartpostal, nazar boncuğu ya da kehanet bileti asar; mühürler 26 Aralık'ta açılır.">
-<meta property="og:url" content="https://camsakizi-indol.vercel.app/">
-<meta property="og:image" content="https://camsakizi-indol.vercel.app/og.png">
+<meta property="og:url" content="https://camsakizim.vercel.app/">
+<meta property="og:image" content="https://camsakizim.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kar kaidesi üstünde süslü bir çam ağacı ve 'Ağacını arkadaşların süslesin.' yazısı">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://camsakizi-indol.vercel.app/og.png">
+<meta name="twitter:image" content="https://camsakizim.vercel.app/og.png">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <meta name="theme-color" content="#F8F6F0">
@@ -211,7 +211,7 @@ const openAt = T => (T && T.openAt) || target();
 const isOpen = T => (T && T.demo) || !REMOTE ? S.forceOpen || Date.now() >= openAt(T) : !!(T && (T.open || Date.now() >= openAt(T)));
 const left = T => { let m = Math.max(0, openAt(T) - Date.now()) / 60000; const d = Math.floor(m/1440), h = Math.floor(m%1440/60), mi = Math.floor(m%60); return d ? `${d} gün ${h} saat` : `${h} saat ${mi} dk`; };
 const testMode = T => !REMOTE || (T && T.demo);
-const shareBase = () => REMOTE ? location.origin + "/" : "https://camsakizi.vercel.app/";
+const shareBase = () => "https://camsakizim.vercel.app/";
 
 /* ---------- veri katmanı: Supabase ya da (prototipte) bu cihaz ---------- */
 const ERR = {isim:"Adını yaz (en çok 24 harf).", erisim:"Erişim kodu tutmuyor.", yok:"Bu kodla bir ağaç bulamadık.", kapandi:"Bu ağacın mühürleri açıldı, artık kart asılamıyor.", dolu:"Bu ağaç doldu.", yavas:"Çok hızlı gidiyorsun, bir dakika sonra tekrar dene.", uygunsuz:"Mesajında uygunsuz bir ifade var, lütfen düzelt.", tur:"Bir tür seç."};
