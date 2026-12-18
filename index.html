@@ -12,7 +12,7 @@
 :root{color-scheme:light;--bg:light-dark(#F8F6F0,#121714);--bg2:light-dark(#F1EEE6,#0B0F0D);--sheet:light-dark(#ECEDE8,#1A211D);--field:light-dark(#F6F7F2,#232B26);--ink:light-dark(#1E2421,#E6E8E3);--mute:light-dark(#5B625E,#A3AAA5);--pine:light-dark(#1F3B2F,#CFE0D5);--onpine:light-dark(#F6F7F2,#14201A);--line:light-dark(#D1D3CD,#2E3732);--chip:light-dark(#DFE0DB,#262E29);--red:#9F3029;--gold:#E3C27A}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{margin:0;background:linear-gradient(var(--bg),var(--bg2)) fixed;color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.serif{font-family:"Cormorant Garamond","Instrument Serif",Georgia,serif;font-weight:300;letter-spacing:-.01em}
 button,input,textarea{font:inherit;color:inherit}
@@ -24,7 +24,7 @@ button{cursor:pointer}
 <body>
 
 <style>
-.top{display:flex;align-items:center;justify-content:space-between;padding:20px clamp(20px,4vw,64px)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:clamp(10px,2vh,20px) clamp(20px,4vw,64px)}
 .logo{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;font-size:30px;text-decoration:none;color:var(--ink);background:none;border:0;padding:0}
 .ico{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;border-radius:50%}
 .ico:hover{background:var(--chip)}
@@ -37,12 +37,14 @@ button{cursor:pointer}
 </header>
 
 <style>
-main{max-width:1280px;margin:0 auto;padding:0 20px 28px;display:flex;flex-direction:column;min-height:calc(100dvh - 84px)}
-.hero{text-align:center}
+body{height:100dvh;display:flex;flex-direction:column}
+main{width:100%;max-width:1280px;margin:0 auto;padding:0 20px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;flex:1;min-height:0}
+.top{flex:none}
+@media(max-height:540px){html,body{overflow:auto;height:auto}body{height:auto;min-height:100dvh}main{flex:none}.stage{min-height:320px}}
+.hero{text-align:center;flex:none}
 .hero h1{font-size:clamp(40px,5.6vw,80px);line-height:1;margin:0 0 8px;font-weight:300;letter-spacing:-.02em}
 .hero p{margin:0 auto;max-width:46ch;color:var(--mute);font-family:Manrope,system-ui,sans-serif;font-weight:300;letter-spacing:.01em;font-size:clamp(12.5px,3.5vw,18px);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.stage{flex:1;position:relative;min-height:64dvh;margin:0 -20px}
-@media(min-width:900px){.stage{min-height:72dvh}}
+.stage{flex:1;position:relative;min-height:0;margin:0 -20px}
 body{position:relative}
 .top,main{position:relative;z-index:1}
 #tree3d{position:absolute;left:0;top:0;z-index:0;pointer-events:none;display:block}
@@ -53,7 +55,7 @@ body{position:relative}
 .hero .empty{margin-top:6px;font-size:13.5px;font-weight:600;color:var(--red)}
 .more{position:absolute;left:max(20px,4vw);top:4px;margin:0}
 .note{font-size:13px;color:var(--mute);text-align:center}
-.cta{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;z-index:2;margin-top:clamp(-96px,-7vh,-36px)}
+.cta{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;z-index:2;margin-top:clamp(-96px,-7vh,-36px)}
 body.drafting .cta{margin-top:0}
 .btn{border:0;border-radius:999px;background:var(--pine);color:var(--onpine);font-weight:600;font-size:17px;padding:16px 36px;min-height:52px;box-shadow:0 10px 24px -10px rgb(20 40 30/.55);transition:transform .15s}
 .btn:active{transform:scale(.97)}
@@ -66,7 +68,7 @@ body.drafting .cta{margin-top:0}
 .meta{display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
 .pill{background:var(--chip);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600}
 .pill.red{background:var(--red);color:#F6F7F2}
-.demo{margin-top:18px;border-top:1px dashed var(--line);padding-top:12px;display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center;font-size:13px;color:var(--mute)}
+.demo{flex:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center;font-size:13px;color:var(--mute)}
 .demo button{border:1px solid var(--line);background:none;border-radius:999px;padding:8px 12px;min-height:36px;font-size:13px}
 body.drafting .hero,body.drafting .cta,body.drafting .demo,body.drafting main>.note{display:none}
 body.drafting .stage{flex:none;height:38dvh;min-height:0}
@@ -592,7 +594,7 @@ function renderTree(T){
   <div class="stage" id="stage"><p class="hint">Sürükle, döndür</p>${n > Tree.MAX ? `<span class="pill more">+${n - Tree.MAX} kart daha</span>` : ""}</div>
   <div class="cta">${own
     ? `<button class="btn" data-act="share">Ağacımı paylaş</button><div class="row"><button class="ghost" data-act="codes">Kodlarım</button><button class="ghost" data-act="edit">Ağacı düzenle</button></div>`
-    : `${open ? "" : `<button class="btn" data-act="leave">Bir çam sakızı bırak</button>`}${mine.map(c => `<button class="link" data-act="del" data-id="${esc(c.id)}"><b>Kartımı sil</b> · ${Math.ceil((864e5 - (Date.now() - db.left[c.id].at))/36e5)} saat kaldı</button>`).join("")}<button class="link" data-act="home">Sen de <b>ağacını oluştur</b></button>`}
+    : `${open ? "" : `<button class="btn" data-act="leave">Bir çam sakızı bırak</button>`}${mine.slice(-1).map(c => `<button class="link" data-act="del" data-id="${esc(c.id)}"><b>Kartımı sil</b> · ${Math.ceil((864e5 - (Date.now() - db.left[c.id].at))/36e5)} saat kaldı</button>`).join("")}<button class="link" data-act="home">Sen de <b>ağacını oluştur</b></button>`}
   </div>
   ${testMode(T) ? `<div class="demo"><span>${T.demo ? "Örnek ağaç:" : "Prototip:"}</span><button data-act="role">${own ? "Ziyaretçi gözüyle bak" : "Sahip gözüyle bak"}</button><button data-act="jump">${S.forceOpen ? "Bugüne dön" : "26 Aralık'a atla"}</button></div>` : ""}`;
   Tree.mount($("#stage"), T.cfg, T.cards, newId, own ? [] : T.cards.filter(c => db.left[c.id]).map(c => c.id));
